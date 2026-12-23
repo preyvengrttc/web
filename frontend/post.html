@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post Detail</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand"><div class="brand-badge">PTEC</div><span>Teacher Education College</span></a>
+      <a href="index.html#dynamic-categories" class="btn-outline">← Back to Home</a>
+    </div>
+  </nav>
+
+  <main class="container article-wrap">
+    <div class="surface-box">
+      <h1 id="post-title" class="article-title">Loading...</h1>
+      <div class="article-tags">
+        <span class="tag-chip" id="post-cat">News & Events</span>
+        <span class="tag-chip" id="post-badge" style="display:none;"></span>
+      </div>
+
+      <div class="share-bar">
+        <a id="share-fb" class="share-btn fb" target="_blank" rel="noopener">f Facebook</a>
+        <a id="share-tg" class="share-btn tg" target="_blank" rel="noopener">✈ Telegram</a>
+        <button class="share-btn" onclick="alert('Bookmarked!')">🔖 Bookmark</button>
+        <span class="share-btn">👁 <span id="post-views">35</span> Views</span>
+      </div>
+
+      <img id="post-hero" class="article-hero" style="display:none;" alt="" />
+
+      <div class="meta-strip">
+        <div><small>Publish Date</small><strong id="post-date">-</strong></div>
+        <div><small>Author</small><strong id="post-author">Admin</strong></div>
+      </div>
+
+      <!-- YouTube Video Embed -->
+      <div id="youtube-section" style="display:none;">
+        <h3 style="margin-bottom:0.5rem;">▶ Video</h3>
+        <div class="video-wrap"><iframe id="youtube-frame" allowfullscreen></iframe></div>
+      </div>
+
+      <!-- Article Content -->
+      <div id="post-content" style="color:#334155; font-size:1.02rem; white-space:pre-line; margin-top:1rem;"></div>
+
+      <!-- Photo Gallery -->
+      <div id="gallery-section" style="display:none; margin-top:2rem;">
+        <h3 style="margin-bottom:0.5rem;">🖼 Photo Gallery</h3>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script>
+    const API_BASE = window.APP_CONFIG?.API_BASE || "";
+    const id = new URLSearchParams(window.location.search).get("id");
+
+    function toYouTubeEmbed(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}` : null;
+    }
+
+    async function loadPost() {
+      const shareUrl = encodeURIComponent(window.location.href);
+      document.getElementById("share-fb").href = `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`;
+      document.getElementById("share-tg").href = `https://t.me/share/url?url=${shareUrl}`;
+
+      if (!id || !API_BASE || API_BASE.includes("YOUR-SUBDOMAIN")) return;
+      const res = await fetch(`${API_BASE}/api/posts/${id}`);
+      if (!res.ok) {
+        document.getElementById("post-title").textContent = "Post not found";
+        return;
+      }
+      const p = await res.json();
+      document.title = p.title_en || p.title_km;
+      document.getElementById("post-title").textContent = p.title_km || p.title_en;
+      document.getElementById("post-cat").textContent = p.category.toUpperCase();
+      if (p.badge_text) {
+        const b = document.getElementById("post-badge");
+        b.textContent = p.badge_text;
+        b.style.display = "inline-block";
+      }
+      document.getElementById("post-date").textContent = p.event_date || (p.created_at || "").slice(0, 10);
+      document.getElementById("post-author").textContent = p.author || "Admin";
+      document.getElementById("post-views").textContent = p.views || 0;
+      document.getElementById("post-content").textContent = [p.content_km, p.content_en].filter(Boolean).join("\n\n");
+
+      if (p.gdrive_image_id) {
+        const hero = document.getElementById("post-hero");
+        hero.src = `${API_BASE}/api/image/${encodeURIComponent(p.gdrive_image_id)}`;
+        hero.style.display = "block";
+      }
+
+      const embed = toYouTubeEmbed(p.youtube_url);
+      if (embed) {
+        document.getElementById("youtube-frame").src = embed;
+        document.getElementById("youtube-section").style.display = "block";
+      }
+
+      if (p.gallery_ids) {
+        const ids = p.gallery_ids.split(",").map((s) => s.trim()).filter(Boolean);
+        if (ids.length) {
+          document.getElementById("gallery-grid").innerHTML = ids
+            .map((gid) => `<img src="${API_BASE}/api/image/${encodeURIComponent(gid)}" alt="" loading="lazy" />`)
+            .join("");
+          document.getElementById("gallery-section").style.display = "block";
+        }
+      }
+    }
+    loadPost();
+  </script>
+</body>
+</html>
