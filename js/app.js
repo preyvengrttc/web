@@ -17,7 +17,7 @@ const quickItems = [
 const defaultCategories = [
   { slug: "program", name_km: "កម្មវិធីសិក្សា និងធនធាន", name_en: "Curriculum & Resources", display_mode: "carousel" },
   { slug: "news", name_km: "ព័ត៌មានថ្មីៗ", name_en: "Latest News", display_mode: "grid" },
-  { slug: "event", name_km: "ព្រឹត្តិការណ៍ខាងមុខ", name_en: "Upcoming Events", display_mode: "list" },
+  { slug: "event", name_km: "ព្រឹត្តិការណ៍", name_en: "Upcoming Events", display_mode: "list" },
 ];
 
 const sampleStaff = {
@@ -58,12 +58,12 @@ const translations = {
     staff_title: "FEATURED LECTURERS & MANAGEMENT", toggle: "ខ្មែរ",
   },
   km: {
-    brand: "វិទ្យាស្ថានគរុកោសល្យ", nav_about: "អំពីយើង", nav_staff: "សាស្ត្រាចារ្យ", nav_programs: "ផ្នែកនានា",
+    brand: "មជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគ ព្រៃវែង", nav_about: "អំពីយើង", nav_staff: "សាស្ត្រាចារ្យ", nav_programs: "ផ្នែកនានា",
     hero_title: "បណ្តុះបណ្តាលគ្រូបង្រៀនប្រកបដោយគុណភាព",
     hero_desc: "មជ្ឈមណ្ឌលឧត្តមភាពក្នុងការអប់រំ ការស្រាវជ្រាវ និងការអភិវឌ្ឍវិជ្ជាជីវៈគ្រូបង្រៀន។",
     hero_cta: "ស្វែងយល់ពីកម្មវិធីសិក្សា", stat_faculty: "សាស្ត្រាចារ្យ & បុគ្គលិក", stat_courses: "មុខវិជ្ជាសិក្សា",
     stat_pubs: "ការបោះពុម្ពផ្សាយ", stat_innovations: "នវានុវត្តន៍និស្សិត",
-    welcome_title: "សូមស្វាគមន៍មកកាន់វិទ្យាស្ថានគរុកោសល្យ",
+    welcome_title: "សូមស្វាគមន៍មកកាន់មជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគ ព្រៃវែង",
     welcome_desc: "យើងខ្ញុំផ្តល់ជូនកម្មវិធីបណ្តុះបណ្តាលបរិញ្ញាបត្រអប់រំ (១២+៤) និង (បរិញ្ញាបត្រ+១)។",
     welcome_cta: "អានប្រវត្តិ និងបេសកកម្ម →", staff_eyebrow: "បុគ្គលិកសិក្សា",
     staff_title: "គណៈគ្រប់គ្រង និងសាស្ត្រាចារ្យ", toggle: "EN",
