@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Content:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&family=Koh+Santepheap:wght@400;700&family=Kulen&family=Moul&family=Siemreap&display=swap');
 
 :root {
   --primary: #0b3c73;
@@ -21,9 +21,9 @@ body { font-family: 'Kantumruy Pro', 'Inter', sans-serif; background: var(--bg);
 .container { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
 
 /* Header & Navbar */
-.topbar { background: var(--primary-dark); color: #e2e8f0; font-size: 0.85rem; padding: 0.45rem 0; }
+.topbar { background: var(--primary-dark); color: #e2e8f0; font-size: 0.85rem; padding: 0.45rem 0; position: sticky; top: 0; z-index: 65; }
 .topbar .container { display: flex; justify-content: space-between; align-items: center; }
-.navbar { background: var(--surface); border-bottom: 3px solid var(--accent); position: sticky; top: 0; z-index: 60; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); }
+.navbar { background: var(--surface); border-bottom: 3px solid var(--accent); position: sticky; top: 34px; z-index: 60; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); }
 .navbar .container { display: flex; justify-content: space-between; align-items: center; min-height: 68px; gap: 1rem; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--primary); font-weight: 700; font-size: 1.1rem; }
 .brand-badge { width: 42px; height: 42px; border-radius: 50%; background: var(--primary); color: var(--accent); display: grid; place-items: center; font-weight: 800; font-size: 0.9rem; }
@@ -376,3 +376,64 @@ textarea { min-height: 90px; resize: vertical; }
   .osx-dock { max-width: calc(100vw - 20px); overflow-x: auto; padding: 0.5rem 0.65rem; }
   .dock-item { width: 42px; height: 42px; flex-shrink: 0; }
 }
+
+/* Topbar Social Icons (replaced Admin link) */
+.topbar-socials { display: flex; align-items: center; gap: 0.45rem; }
+.social-btn-sm {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.social-btn-sm:hover { background: var(--accent); color: #0f172a; transform: translateY(-1px); }
+
+/* Rich Text Editor styling */
+.editor-box { background: #fff; border-radius: 8px; overflow: hidden; }
+.editor-box .ql-toolbar { border-color: var(--border); border-radius: 8px 8px 0 0; background: #f8fafc; }
+.editor-box .ql-container { border-color: var(--border); border-radius: 0 0 8px 8px; min-height: 180px; font-family: 'Kantumruy Pro', 'Inter', sans-serif; font-size: 0.96rem; }
+
+/* Khmer DateTime in Topbar */
+.topbar .container { gap: 1rem; flex-wrap: wrap; }
+.khmer-datetime {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fde047;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  margin: 0 auto;
+}
+.kh-clock-icon { font-size: 0.9rem; }
+#site-logo-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.hero { background-size: cover; background-position: center; background-repeat: no-repeat; }
+
+/* Custom Khmer Fonts for Quill Rich Text Editor & Rendered Posts */
+.ql-font-kantumruy-pro { font-family: 'Kantumruy Pro', 'Inter', sans-serif; }
+.ql-font-moul { font-family: 'Moul', 'Kantumruy Pro', serif; }
+.ql-font-kulen { font-family: 'Kulen', 'Kantumruy Pro', sans-serif; }
+.ql-font-siemreap { font-family: 'Siemreap', 'Kantumruy Pro', sans-serif; }
+.ql-font-content { font-family: 'Content', 'Kantumruy Pro', sans-serif; }
+.ql-font-koh-santepheap { font-family: 'Koh Santepheap', 'Kantumruy Pro', sans-serif; }
+
+/* Dropdown labels in Quill toolbar */
+.ql-snow .ql-picker.ql-font { width: 150px; }
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="kantumruy-pro"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="kantumruy-pro"]::before { content: 'Kantumruy Pro'; font-family: 'Kantumruy Pro', sans-serif; }
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="moul"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="moul"]::before { content: 'Moul'; font-family: 'Moul', serif; }
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="kulen"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="kulen"]::before { content: 'Kulen'; font-family: 'Kulen', sans-serif; }
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="siemreap"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="siemreap"]::before { content: 'Siemreap'; font-family: 'Siemreap', sans-serif; }
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="content"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="content"]::before { content: 'Content'; font-family: 'Content', sans-serif; }
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="koh-santepheap"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="koh-santepheap"]::before { content: 'Koh Santepheap'; font-family: 'Koh Santepheap', sans-serif; }
