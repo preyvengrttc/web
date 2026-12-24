@@ -9,18 +9,24 @@
 <body>
   <div class="topbar">
     <div class="container">
-      <span>មជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគ ព្រៃវែង</span>
-      <a href="admin.html" style="color:#fff; text-decoration:none; font-weight:600;">Admin Panel</a>
+      <span>មជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគ ព្រៃវែង • RTTC Prey Veng</span>
+      <div id="khmer-datetime" class="khmer-datetime"></div>
+      <div class="social-row topbar-socials">
+        <a class="social-btn-sm" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+        <a class="social-btn-sm" href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+        <a class="social-btn-sm" href="https://t.me" target="_blank" rel="noopener" aria-label="Telegram">✈</a>
+        <a class="social-btn-sm" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+      </div>
     </div>
   </div>
 
   <nav class="navbar">
     <div class="container">
       <a href="index.html" class="brand">
-        <div class="brand-badge">PTEC</div>
-        <span data-i18n="brand">Regional Teacher Training Center of Prey Veng</span>
+        <div class="brand-badge" id="site-logo-wrap">RTTC</div>
+        <span data-i18n="brand">RTTC Prey Veng</span>
       </a>
-      <ul class="nav-links">
+      <ul class="nav-links" id="nav-links">
         <li><a href="about.html" data-i18n="nav_about">About</a></li>
         <li><a href="#staff" data-i18n="nav_staff">Lecturers</a></li>
         <li><a href="#dynamic-categories" data-i18n="nav_programs">Sections</a></li>
@@ -47,25 +53,25 @@
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-icon blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
-        <div><div class="stat-number">150+</div><div class="stat-label" data-i18n="stat_faculty">Faculty Members</div></div>
+        <div><div class="stat-number" id="stat-faculty">150+</div><div class="stat-label" data-i18n="stat_faculty">Faculty Members</div></div>
       </div>
       <div class="stat-card">
         <div class="stat-icon amber"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-        <div><div class="stat-number">85+</div><div class="stat-label" data-i18n="stat_courses">Academic Courses</div></div>
+        <div><div class="stat-number" id="stat-courses">85+</div><div class="stat-label" data-i18n="stat_courses">Academic Courses</div></div>
       </div>
       <div class="stat-card">
         <div class="stat-icon green"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-        <div><div class="stat-number">27+</div><div class="stat-label" data-i18n="stat_pubs">Publications & Research</div></div>
+        <div><div class="stat-number" id="stat-pubs">27+</div><div class="stat-label" data-i18n="stat_pubs">Publications & Research</div></div>
       </div>
       <div class="stat-card">
         <div class="stat-icon indigo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-        <div><div class="stat-number">2+</div><div class="stat-label" data-i18n="stat_innovations">Student Innovations</div></div>
+        <div><div class="stat-number" id="stat-innovations">2+</div><div class="stat-label" data-i18n="stat_innovations">Student Innovations</div></div>
       </div>
     </div>
 
     <section id="welcome" class="surface-box welcome-grid">
       <div>
-        <h2 class="gradient-heading" data-i18n="welcome_title">WELCOME TO TEACHER EDUCATION COLLEGE (PTEC)</h2>
+        <h2 class="gradient-heading" data-i18n="welcome_title">WELCOME TO TEACHER EDUCATION COLLEGE (RTTC Prey Veng)</h2>
         <p style="color: var(--muted); margin-bottom: 1.4rem;" data-i18n="welcome_desc">
           We offer bachelor-level education programs for Primary and Lower Secondary Teacher Education (12+4) and (BA+1). We conduct educational research and develop innovative digital learning systems, including LMS and CPD programs.
         </p>
@@ -82,7 +88,7 @@
           <div class="eyebrow" data-i18n="staff_eyebrow">OUR ACADEMIC STAFF</div>
           <h2 class="gradient-heading" style="margin-bottom:0;" data-i18n="staff_title">FEATURED LECTURERS & MANAGEMENT</h2>
         </div>
-        <a href="admin.html" class="btn-outline">Manage in Admin →</a>
+        
       </div>
 
       <div class="level-tabs" id="level-tabs">
@@ -137,21 +143,22 @@
       <div class="footer-top">
         <div>
           <div class="footer-brand">
-            <div class="brand-badge">PTEC</div>
-            <div><strong>PTEC</strong><small>Phnom Penh Teacher Education College</small></div>
+            <div class="brand-badge" id="site-logo-wrap">RTTC</div>
+            <div><strong>RTTC</strong><small>RTTC Prey Veng</small></div>
           </div>
           <p class="footer-desc">
             Offering bachelor-level education programs for Primary and Lower Secondary Teacher Education (12+4) and (BA+1).
           </p>
           <div class="social-row">
-            <a class="social-btn" href="#">f</a>
-            <a class="social-btn" href="#">▶</a>
-            <a class="social-btn" href="#">✈</a>
-            <a class="social-btn" href="mailto:info@ptec.edu.kh">✉</a>
+            <a class="social-btn" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+            <a class="social-btn" href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+            <a class="social-btn" href="https://t.me" target="_blank" rel="noopener" aria-label="Telegram">✈</a>
+            <a class="social-btn" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+            <a class="social-btn" href="mailto:info@rttcpreyveng.edu.kh" aria-label="Email">✉</a>
           </div>
         </div>
         <div class="footer-col">
-          <h4>ABOUT PTEC</h4>
+          <h4>ABOUT RTTC</h4>
           <ul>
             <li><a href="about.html">Mission & Vision</a></li>
             <li><a href="#staff">Management Leadership</a></li>
@@ -163,7 +170,7 @@
           <ul>
             <li><a href="#dynamic-categories">Education Programs</a></li>
             <li><a href="#staff">Our Faculties</a></li>
-            <li><a href="admin.html">Admin Portal</a></li>
+            
           </ul>
         </div>
       </div>
@@ -181,7 +188,7 @@
           </div>
           <div class="contact-item">
             <span>✉</span>
-            <div><strong>E-MAIL ADDRESS</strong><span id="footer-email">info@ptec.edu.kh</span></div>
+            <div><strong>E-MAIL ADDRESS</strong><span id="footer-email">info@rttcpreyveng.edu.kh</span></div>
           </div>
         </div>
         <div class="map-wrap">
@@ -192,7 +199,7 @@
       </div>
 
       <div class="footer-bottom">
-        &copy; <span id="year"></span> Teacher Education College. Powered by GitHub Pages, Cloudflare Workers, Supabase & Google Drive.
+        &copy; <span id="year"></span> RTTC Prey Veng. Powered by GitHub Pages, Cloudflare Workers, Supabase & Google Drive.
       </div>
     </div>
   </footer>
@@ -200,5 +207,6 @@
   <script src="js/config.js"></script>
   <script src="js/app.js"></script>
   <script src="js/footer.js"></script>
+  <script src="js/khmer-clock.js"></script>
 </body>
 </html>
