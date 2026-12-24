@@ -2,13 +2,25 @@ const API_BASE = window.APP_CONFIG?.API_BASE || "";
 let currentLang = localStorage.getItem("lang") || "en";
 let allCategories = [];
 let allPosts = [];
+let allMenus = [];
+
+const ICON_MAP = {
+  cap: `<svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+  user: `<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>`,
+  book: `<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+  news: `<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="13" y2="12"/></svg>`,
+  building: `<svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>`,
+  faculty: `<svg viewBox="0 0 24 24"><path d="M2 20h20"/><path d="M4 20V10l8-6 8 6v10"/></svg>`,
+  code: `<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="9 9 7 11 9 13"/><polyline points="15 9 17 11 15 13"/></svg>`,
+  file: `<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+};
 
 const quickItems = [
   { label: "CURRICULUM", km: "កម្មវិធីសិក្សា", href: "#cat-program", icon: `<svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>` },
   { label: "LECTURERS", km: "សាស្ត្រាចារ្យ", href: "#staff", icon: `<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>` },
   { label: "PUBLICATIONS", km: "ការបោះពុម្ពផ្សាយ", href: "#dynamic-categories", icon: `<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>` },
   { label: "NEWS & EVENTS", km: "ព័ត៌មាន & ព្រឹត្តិការណ៍", href: "#cat-news", icon: `<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="13" y2="12"/></svg>` },
-  { label: "ABOUT PTEC", km: "អំពីវិទ្យាស្ថាន", href: "about.html", icon: `<svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>` },
+  { label: "ABOUT RTTC", km: "អំពីវិទ្យាស្ថាន", href: "about.html", icon: `<svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>` },
   { label: "FACULTIES", km: "មហាវិទ្យាល័យ", href: "#staff", icon: `<svg viewBox="0 0 24 24"><path d="M2 20h20"/><path d="M4 20V10l8-6 8 6v10"/></svg>` },
   { label: "ACCESS LMS", km: "ប្រព័ន្ធ LMS", href: "#cat-program", icon: `<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="9 9 7 11 9 13"/><polyline points="15 9 17 11 15 13"/></svg>` },
   { label: "ACCESS E-LIBRARY", km: "បណ្ណាល័យអេឡិចត្រូនិក", href: "#dynamic-categories", icon: `<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>` },
@@ -17,7 +29,7 @@ const quickItems = [
 const defaultCategories = [
   { slug: "program", name_km: "កម្មវិធីសិក្សា និងធនធាន", name_en: "Curriculum & Resources", display_mode: "carousel" },
   { slug: "news", name_km: "ព័ត៌មានថ្មីៗ", name_en: "Latest News", display_mode: "grid" },
-  { slug: "event", name_km: "ព្រឹត្តិការណ៍", name_en: "Upcoming Events", display_mode: "list" },
+  { slug: "event", name_km: "ព្រឹត្តិការណ៍ខាងមុខ", name_en: "Upcoming Events", display_mode: "list" },
 ];
 
 const sampleStaff = {
@@ -47,12 +59,12 @@ const sampleCourses = [
 
 const translations = {
   en: {
-    brand: "Teacher Education College", nav_about: "About", nav_staff: "Lecturers", nav_programs: "Sections",
+    brand: "RTTC Prey Veng", nav_about: "About", nav_staff: "Lecturers", nav_programs: "Sections",
     hero_title: "Developing Quality Educators for the Future",
     hero_desc: "A center of excellence for teacher training, educational research, and lifelong professional development.",
     hero_cta: "Explore Programs", stat_faculty: "Faculty Members", stat_courses: "Academic Courses",
     stat_pubs: "Publications & Research", stat_innovations: "Student Innovations",
-    welcome_title: "WELCOME TO TEACHER EDUCATION COLLEGE (PTEC)",
+    welcome_title: "WELCOME TO TEACHER EDUCATION COLLEGE (RTTC Prey Veng)",
     welcome_desc: "We offer bachelor-level education programs for Primary and Lower Secondary Teacher Education (12+4) and (BA+1). We conduct educational research and develop innovative digital learning systems.",
     welcome_cta: "Read Full History & Mission →", staff_eyebrow: "OUR ACADEMIC STAFF",
     staff_title: "FEATURED LECTURERS & MANAGEMENT", toggle: "ខ្មែរ",
@@ -85,14 +97,30 @@ function renderQuickMenus() {
   const menuEl = document.getElementById("quick-menu");
   const dockEl = document.getElementById("osx-dock");
 
-  menuEl.innerHTML = quickItems.map((item) => `
+  const navEl = document.getElementById("nav-links");
+  const dynamicNav = allMenus.filter((m) => m.menu_type === "nav");
+  if (navEl && dynamicNav.length) {
+    const langBtn = document.getElementById("lang-toggle");
+    navEl.innerHTML = dynamicNav.map((m) => `<li><a href="${m.href}">${currentLang === "km" ? m.label_km : m.label_en}</a></li>`).join("") + `<li></li>`;
+    if (langBtn) navEl.lastElementChild.appendChild(langBtn);
+  }
+
+  const dynamicFloat = allMenus.filter((m) => m.menu_type === "floating").map((m) => ({
+    label: m.label_en,
+    km: m.label_km,
+    href: m.href,
+    icon: ICON_MAP[m.icon_key] || ICON_MAP.book,
+  }));
+  const activeQuick = dynamicFloat.length ? dynamicFloat : quickItems;
+
+  menuEl.innerHTML = activeQuick.map((item) => `
     <a href="${item.href}" class="quick-item">
       <div class="quick-icon">${item.icon}</div>
       <span class="quick-label">${currentLang === "km" ? item.km : item.label}</span>
     </a>
   `).join("");
 
-  dockEl.innerHTML = quickItems.map((item) => `
+  dockEl.innerHTML = activeQuick.map((item) => `
     <a href="${item.href}" class="dock-item" data-tooltip="${currentLang === "km" ? item.km : item.label}">
       ${item.icon}
       <span class="dock-dot"></span>
@@ -156,7 +184,7 @@ function renderStaff(level = "management") {
       role: p.badge_text || "Lecturer",
       degree: currentLang === "km" ? p.content_km : p.content_en,
       img: p.gdrive_image_id ? `${API_BASE}/api/image/${encodeURIComponent(p.gdrive_image_id)}` : "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
-      email: p.email || "info@ptec.edu.kh",
+      email: p.email || "info@rttcpreyveng.edu.kh",
     }));
 
   const items = dbStaff.length ? dbStaff : sampleStaff[level] || [];
@@ -172,7 +200,7 @@ function renderStaff(level = "management") {
         <div class="staff-role">${person.role || ""}</div>
         <div class="staff-degree">${person.degree || ""}</div>
         <div class="staff-footer">
-          <a href="mailto:${person.email || "info@ptec.edu.kh"}">✉</a>
+          <a href="mailto:${person.email || "info@rttcpreyveng.edu.kh"}">✉</a>
           <a href="${url}">Profile ›</a>
         </div>
       </article>
@@ -249,7 +277,7 @@ function renderDynamicCategories() {
                   <p>${currentLang === "km" ? p.content_km || "" : p.content_en || ""}</p>
                 </div>
               </a>
-            `).join("") : `<p style="color:var(--muted);">No posts yet. Add items from <a href="admin.html">Admin Panel</a>.</p>`}
+            `).join("") : `<p style="color:var(--muted);">No posts published yet.</p>`}
           </div>
         </section>
       `;
@@ -269,7 +297,7 @@ function renderDynamicCategories() {
                 <p>${currentLang === "km" ? p.content_km || "" : p.content_en || ""}</p>
               </div>
             </a>
-          `).join("") : `<p style="color:var(--muted);">No posts yet. Add items from <a href="admin.html">Admin Panel</a>.</p>`}
+          `).join("") : `<p style="color:var(--muted);">No posts published yet.</p>`}
         </div>
       </section>
     `;
@@ -349,12 +377,15 @@ async function init() {
 
   try {
     if (API_BASE && !API_BASE.includes("YOUR-SUBDOMAIN")) {
-      const [catRes, postRes] = await Promise.all([
+      const [catRes, postRes, menuRes] = await Promise.all([
         fetch(`${API_BASE}/api/categories`),
         fetch(`${API_BASE}/api/posts`),
+        fetch(`${API_BASE}/api/menus`),
       ]);
       if (catRes.ok) allCategories = await catRes.json();
       if (postRes.ok) allPosts = await postRes.json();
+      if (menuRes.ok) allMenus = await menuRes.json();
+      renderQuickMenus();
     }
   } catch (err) {
     console.warn("Using sample data:", err);
