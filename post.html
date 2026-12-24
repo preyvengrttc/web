@@ -9,7 +9,7 @@
 <body>
   <nav class="navbar">
     <div class="container">
-      <a href="index.html" class="brand"><div class="brand-badge">PTEC</div><span>Teacher Education College</span></a>
+      <a href="index.html" class="brand"><div class="brand-badge">RTTC</div><span>RTTC Prey Veng</span></a>
       <a href="index.html#dynamic-categories" class="btn-outline">← Back to Home</a>
     </div>
   </nav>
@@ -87,7 +87,7 @@
       document.getElementById("post-date").textContent = p.event_date || (p.created_at || "").slice(0, 10);
       document.getElementById("post-author").textContent = p.author || "Admin";
       document.getElementById("post-views").textContent = p.views || 0;
-      document.getElementById("post-content").textContent = [p.content_km, p.content_en].filter(Boolean).join("\n\n");
+      document.getElementById("post-content").innerHTML = [p.content_km, p.content_en].filter(Boolean).join("<hr style=\"margin:1.5rem 0;border:none;border-top:1px solid #e2e8f0;\" />");
 
       if (p.gdrive_image_id) {
         const hero = document.getElementById("post-hero");
