@@ -9,7 +9,7 @@
 <body>
   <nav class="navbar">
     <div class="container">
-      <a href="index.html" class="brand"><div class="brand-badge">PTEC</div><span>Lecturer Directory</span></a>
+      <a href="index.html" class="brand"><div class="brand-badge">RTTC</div><span>Lecturer Directory</span></a>
       <a href="index.html#staff" class="btn-outline">← BACK TO LECTURER DIRECTORY</a>
     </div>
   </nav>
@@ -25,7 +25,7 @@
           <div class="profile-meta-row"><small>Group Level</small><span id="p-group">Management Team</span></div>
           <div class="profile-meta-row"><small>Management Role</small><span id="p-role">Deputy Director</span></div>
           <div class="profile-meta-row"><small>Profile Views</small><span>👁 <span id="p-views">112</span> Views</span></div>
-          <a id="p-email" href="mailto:info@ptec.edu.kh" class="email-btn">✉ Email Me</a>
+          <a id="p-email" href="mailto:info@rttcpreyveng.edu.kh" class="email-btn">✉ Email Me</a>
         </div>
       </aside>
 
@@ -80,7 +80,7 @@
       group: params.get("group") || "Management Team",
       bio: params.get("bio") || "Experienced educator and specialist in educational policy, planning, curriculum development, and teacher capacity building.",
       img: params.get("img") || "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80",
-      email: params.get("email") || "info@ptec.edu.kh",
+      email: params.get("email") || "info@rttcpreyveng.edu.kh",
       skills: "No skills listed.",
       degrees: params.get("bio") || "PhD in Education",
       publications: "No publications listed.",
@@ -96,7 +96,7 @@
       document.getElementById("p-title").textContent = p.title || "";
       document.getElementById("p-group").textContent = p.group || "Academic Staff";
       document.getElementById("p-role").textContent = p.role || "Lecturer";
-      document.getElementById("p-email").href = `mailto:${p.email || "info@ptec.edu.kh"}`;
+      document.getElementById("p-email").href = `mailto:${p.email || "info@rttcpreyveng.edu.kh"}`;
       document.getElementById("p-about-heading").textContent = `About ${p.name}`;
       document.getElementById("p-bio").textContent = p.bio || "";
       document.getElementById("p-tab-content").textContent = p.skills || "No skills listed.";
@@ -124,7 +124,7 @@
               role: d.badge_text || "Lecturer",
               bio: d.content_en || d.content_km || "",
               img: d.gdrive_image_id ? `${API_BASE}/api/image/${d.gdrive_image_id}` : fallback.img,
-              email: d.email || "info@ptec.edu.kh",
+              email: d.email || "info@rttcpreyveng.edu.kh",
               skills: d.skills || "No skills listed.",
               degrees: d.degrees || "No degrees listed.",
               publications: d.publications || "No publications listed.",
