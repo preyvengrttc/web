@@ -391,8 +391,52 @@ async function init() {
     console.warn("Using sample data:", err);
   }
 
-  renderStaff("management");
+  loadDynamicStaffGroups();
   renderDynamicCategories();
 }
 
 init();
+
+
+async function loadDynamicStaffGroups() {
+  const tabsWrap = document.querySelector(".staff-tabs");
+  if (!tabsWrap) return;
+  try {
+    const res = await fetch(`${API_BASE}/api/staff-groups`);
+    if (!res.ok) return;
+    const groups = await res.json();
+    if (!Array.isArray(groups) || !groups.length) return;
+    const iconSvg = {
+      user: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+      cap: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+      users: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    };
+    tabsWrap.innerHTML = groups.map((g, i) => `
+      <button class="staff-tab ${i === 0 ? "active" : ""}" data-level="${g.slug}">
+        <div class="tab-icon">${iconSvg[g.icon_key] || iconSvg.user}</div>
+        <div>
+          <strong>${currentLang === "km" ? (g.name_km || g.name_en) : g.name_en}</strong>
+          <span>${currentLang === "km" ? (g.subtitle_km || g.subtitle_en) : g.subtitle_en}</span>
+        </div>
+        <span class="tab-badge">${i === 0 ? "ACTIVE" : "SELECT"}</span>
+      </button>
+    `).join("");
+
+    tabsWrap.querySelectorAll(".staff-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabsWrap.querySelectorAll(".staff-tab").forEach((b) => {
+          b.classList.remove("active");
+          const badge = b.querySelector(".tab-badge");
+          if (badge) badge.textContent = "SELECT";
+        });
+        btn.classList.add("active");
+        const badge = btn.querySelector(".tab-badge");
+        if (badge) badge.textContent = "ACTIVE";
+        if (typeof renderStaff === "function") renderStaff(btn.dataset.level);
+      });
+    });
+    if (typeof renderStaff === "function" && groups[0]) renderStaff(groups[0].slug);
+  } catch (e) {
+    console.warn("Using default staff tabs:", e);
+  }
+}
