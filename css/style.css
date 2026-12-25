@@ -31,7 +31,23 @@ body { font-family: 'Kantumruy Pro', 'Inter', sans-serif; background: var(--bg);
 .nav-links a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.95rem; }
 .nav-links a:hover { color: var(--primary-blue); }
 .lang-btn { background: var(--primary); color: #fff; border: none; padding: 0.45rem 0.95rem; border-radius: 8px; cursor: pointer; font-weight: 600; font-family: inherit; }
+/* Give the top navbar a solid background and higher z-index */
+header,
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+}
 
+/* Keep the left profile card positioned BELOW the sticky header */
+.profile-sidebar,
+.profile-card {
+  position: sticky;
+  top: 90px; /* Matches header height (~72px) + extra breathing room */
+  z-index: 1;
+  align-self: start;
+}
 /* Hero */
 .hero { background: linear-gradient(135deg, #062140 0%, #0b3c73 60%, #124e8f 100%); color: #fff; padding: 4.5rem 0 7.5rem; text-align: center; }
 .hero h1 { font-size: clamp(1.85rem, 4vw, 2.9rem); margin-bottom: 0.9rem; font-weight: 800; }
