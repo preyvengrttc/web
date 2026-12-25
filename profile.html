@@ -33,7 +33,7 @@
       <div>
         <section class="surface-box">
           <h2 id="p-about-heading" style="margin-bottom: 0.9rem;">About Chanphirun SAM</h2>
-          <p id="p-bio" style="color: #334155; white-space: pre-line;"></p>
+          <div id="p-bio" class="rich-content ql-editor" style="color:#334155; padding:0; line-height:1.8;"></div>
         </section>
 
         <section class="surface-box">
@@ -88,6 +88,33 @@
 
     let currentProfile = fallback;
 
+    
+    function cleanRichHtml(raw) {
+      if (!raw) return "";
+      const s = String(raw).trim();
+      // If plain text without HTML tags, preserve line breaks cleanly
+      if (!/<[a-z][\s\S]*>/i.test(s)) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
+      }
+      // Remove Quill's internal ql-ui spans that appear when pasting lists from Word
+      const tmp = document.createElement("div");
+      tmp.innerHTML = s;
+      tmp.querySelectorAll(".ql-ui").forEach((el) => el.remove());
+      tmp.querySelectorAll("[contenteditable]").forEach((el) => el.removeAttribute("contenteditable"));
+      // Convert Quill data-list="bullet" <ol> items into proper <ul><li>
+      tmp.querySelectorAll("ol").forEach((ol) => {
+        const hasBullet = ol.querySelector('li[data-list="bullet"]');
+        if (hasBullet) {
+          const ul = document.createElement("ul");
+          ul.style.paddingLeft = "1.4rem";
+          ul.style.listStyleType = "disc";
+          ul.innerHTML = ol.innerHTML;
+          ol.replaceWith(ul);
+        }
+      });
+      return tmp.innerHTML;
+    }
+
     function renderProfile(p) {
       currentProfile = p;
       document.title = `${p.name} — Profile`;
@@ -98,7 +125,7 @@
       document.getElementById("p-role").textContent = p.role || "Lecturer";
       document.getElementById("p-email").href = `mailto:${p.email || "info@rttcpreyveng.edu.kh"}`;
       document.getElementById("p-about-heading").textContent = `About ${p.name}`;
-      document.getElementById("p-bio").textContent = p.bio || "";
+      document.getElementById("p-bio").innerHTML = cleanRichHtml(p.bio || "");
       document.getElementById("p-tab-content").textContent = p.skills || "No skills listed.";
     }
 
