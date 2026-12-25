@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Portal — RTTC Prey Veng</title>
+  <title>Admin Portal RTTC Prey Veng</title>
   <link rel="stylesheet" href="css/style.css" />
   <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
     .admin-shell {
       display: grid;
@@ -130,7 +131,7 @@
 
       <!-- TAB 1: Publish Post -->
       <section class="panel admin-tab-panel active" id="panel-publish">
-        <h2 class="gradient-heading">Publish Post / Feature / Curriculum PDF / Staff</h2>
+        <h2 class="gradient-heading" id="post-form-heading">Publish Post / Feature / Curriculum PDF / Staff</h2>
         <form id="post-form" class="form-grid">
           <div class="form-row">
             <div><label>Category</label><select id="category" required></select></div>
@@ -184,7 +185,9 @@
             <div><label>Event / Publish Date</label><input type="date" id="event_date" /></div>
           </div>
           <div>
-            <button type="submit" class="btn-accent">Publish Post</button>
+            <input type="hidden" id="editing_post_id" value="" />
+            <button type="submit" class="btn-accent" id="post-submit-btn">Publish Post</button>
+            <button type="button" class="btn-primary" id="cancel-edit-btn" style="display:none; background:#64748b; margin-left:0.5rem;">Cancel Edit</button>
             <span id="status-msg" style="margin-left:1rem; font-weight:600;"></span>
           </div>
         </form>
@@ -295,17 +298,38 @@
 
   <script src="js/config.js"></script>
   <script>
-    // Sidebar Tab Switching
-    document.querySelectorAll(".admin-nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".admin-nav-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".admin-tab-panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.target).classList.add("active");
+    // Helper: SweetAlert2 Toast & Alert shortcuts
+    function notifySuccess(title, text = "") {
+      Swal.fire({ icon: "success", title, text, confirmButtonColor: "#003595", timer: 2000, showConfirmButton: false });
+    }
+    function notifyError(title, text = "") {
+      Swal.fire({ icon: "error", title, text, confirmButtonColor: "#dc2626" });
+    }
+    async function confirmAction(title, text = "This action cannot be undone.") {
+      const result = await Swal.fire({
+        title,
+        text,
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#dc2626",
+        cancelButtonColor: "#64748b",
+        confirmButtonText: "Yes, delete it!",
+        cancelButtonText: "Cancel",
       });
+      return result.isConfirmed;
+    }
+
+    // Sidebar Tab Switching
+    function switchTab(targetId) {
+      document.querySelectorAll(".admin-nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.target === targetId));
+      document.querySelectorAll(".admin-tab-panel").forEach((p) => p.classList.toggle("active", p.id === targetId));
+    }
+    document.querySelectorAll(".admin-nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.target));
     });
 
     const API_BASE = window.APP_CONFIG.API_BASE;
+
     // Register custom Khmer fonts in Quill
     const Font = Quill.import('formats/font');
     const khmerFonts = ['kantumruy-pro', 'moul', 'kulen', 'siemreap', 'content', 'koh-santepheap'];
@@ -330,10 +354,67 @@
     tokenInput.value = sessionStorage.getItem("admin_token") || "";
     tokenInput.addEventListener("input", () => sessionStorage.setItem("admin_token", tokenInput.value.trim()));
 
+    const categorySelect = document.getElementById("category");
+    const staffFieldsBox = document.getElementById("staff-profile-fields");
+    function toggleStaffFields() {
+      staffFieldsBox.style.display = categorySelect.value === "faculty" ? "block" : "none";
+    }
+    categorySelect.addEventListener("change", toggleStaffFields);
+
+    let cachedPosts = [];
+
+    function resetPostForm() {
+      document.getElementById("post-form").reset();
+      document.getElementById("editing_post_id").value = "";
+      document.getElementById("post-form-heading").textContent = "Publish Post / Feature / Curriculum PDF / Staff";
+      document.getElementById("post-submit-btn").textContent = "Publish Post";
+      document.getElementById("cancel-edit-btn").style.display = "none";
+      quillKm.setText("");
+      quillEn.setText("");
+      toggleStaffFields();
+    }
+
+    document.getElementById("cancel-edit-btn").addEventListener("click", resetPostForm);
+
+    function editPost(id) {
+      const p = cachedPosts.find((item) => item.id === id);
+      if (!p) return notifyError("Not Found", "Could not find this post.");
+
+      document.getElementById("editing_post_id").value = p.id;
+      document.getElementById("post-form-heading").textContent = `Edit Post: ${p.title_en || p.title_km}`;
+      document.getElementById("post-submit-btn").textContent = "Update Post";
+      document.getElementById("cancel-edit-btn").style.display = "inline-block";
+
+      document.getElementById("category").value = p.category || "";
+      document.getElementById("sub_category").value = p.sub_category || "";
+      document.getElementById("badge_text").value = p.badge_text || "";
+      document.getElementById("author").value = p.author || "";
+      document.getElementById("title_km").value = p.title_km || "";
+      document.getElementById("title_en").value = p.title_en || "";
+      document.getElementById("staff_email").value = p.email || "";
+      document.getElementById("staff_views").value = p.views || 0;
+      document.getElementById("staff_skills").value = p.skills || "";
+      document.getElementById("staff_degrees").value = p.degrees || "";
+      document.getElementById("staff_publications").value = p.publications || "";
+      document.getElementById("gdrive_link").value = p.gdrive_image_id || "";
+      document.getElementById("pdf_link").value = p.pdf_gdrive_id || "";
+      document.getElementById("youtube_url").value = p.youtube_url || "";
+      document.getElementById("gallery_links").value = p.gallery_ids || "";
+      document.getElementById("event_date").value = p.event_date ? String(p.event_date).slice(0, 10) : "";
+
+      quillKm.root.innerHTML = p.content_km || "";
+      quillEn.root.innerHTML = p.content_en || "";
+
+      toggleStaffFields();
+      switchTab("panel-publish");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     async function loadSettings() {
       const res = await fetch(`${API_BASE}/api/settings`);
       if (!res.ok) return;
       const s = await res.json();
+      if (!s) return;
       document.getElementById("set_logo").value = s.logo_gdrive_id || "";
       document.getElementById("set_cover").value = s.cover_gdrive_id || "";
       document.getElementById("set_faculty").value = s.stat_faculty || "150+";
@@ -350,8 +431,7 @@
     document.getElementById("settings-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const token = tokenInput.value.trim();
-      const status = document.getElementById("set-status");
-      if (!token) return alert("Enter your Admin Token first.");
+      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
       const res = await fetch(`${API_BASE}/api/settings`, {
         method: "PUT",
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
@@ -369,14 +449,15 @@
           map_lng: Number(document.getElementById("set_lng").value),
         }),
       });
-      status.style.color = res.ok ? "green" : "#dc2626";
-      status.textContent = res.ok ? "Settings saved!" : "Failed to save";
+      if (res.ok) notifySuccess("Settings Saved!", "System settings have been updated.");
+      else notifyError("Save Failed", `Server returned status ${res.status}.`);
     });
 
     async function loadMenus() {
       const res = await fetch(`${API_BASE}/api/menus`);
       if (!res.ok) return;
       const menus = await res.json();
+      if (!Array.isArray(menus)) return;
       document.getElementById("menu-list").innerHTML = menus.map((m) => `
         <div class="cat-chip">
           <div>
@@ -392,8 +473,7 @@
     document.getElementById("menu-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const token = tokenInput.value.trim();
-      const status = document.getElementById("menu-status");
-      if (!token) return alert("Enter your Admin Token first.");
+      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
       const res = await fetch(`${API_BASE}/api/menus`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
@@ -406,49 +486,63 @@
           sort_order: Number(document.getElementById("menu_order").value) || 0,
         }),
       });
-      status.style.color = res.ok ? "green" : "#dc2626";
-      status.textContent = res.ok ? "Menu item added!" : "Failed";
-      if (res.ok) { e.target.reset(); loadMenus(); }
+      if (res.ok) {
+        notifySuccess("Menu Added!", "The menu item has been saved.");
+        e.target.reset();
+        loadMenus();
+      } else {
+        notifyError("Failed", `Could not add menu item (${res.status}).`);
+      }
     });
 
     async function deleteMenu(id) {
       const token = tokenInput.value.trim();
-      if (!token || !confirm("Delete this menu item?")) return;
+      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
+      if (!(await confirmAction("Delete this menu item?"))) return;
       const res = await fetch(`${API_BASE}/api/menus/${id}`, { method: "DELETE", headers: { "Authorization": `Bearer ${token}` } });
-      if (res.ok) loadMenus();
+      if (res.ok) {
+        notifySuccess("Deleted!", "Menu item removed.");
+        loadMenus();
+      } else {
+        notifyError("Delete Failed", `Server returned status ${res.status}.`);
+      }
     }
-
-    const categorySelect = document.getElementById("category");
-    const staffFieldsBox = document.getElementById("staff-profile-fields");
-    function toggleStaffFields() {
-      staffFieldsBox.style.display = categorySelect.value === "faculty" ? "block" : "none";
-    }
-    categorySelect.addEventListener("change", toggleStaffFields);
 
     async function loadCategories() {
       const res = await fetch(`${API_BASE}/api/categories`);
       const cats = await res.json();
+      if (!res.ok || !Array.isArray(cats)) return;
       document.getElementById("category").innerHTML = cats.map((c) => `<option value="${c.slug}">${c.name_en} (${c.display_mode.toUpperCase()})</option>`).join("");
-      toggleStaffFields();
       document.getElementById("category-list").innerHTML = cats.map((c) => `
         <div class="cat-chip">
           <div><strong>${c.name_en}</strong> / ${c.name_km} <span class="badge-pill">${c.display_mode.toUpperCase()}</span></div>
           <button class="btn-danger" onclick="deleteCategory('${c.id}')">Delete</button>
         </div>
       `).join("");
+      toggleStaffFields();
     }
 
     async function loadPosts() {
       const res = await fetch(`${API_BASE}/api/posts`);
       const posts = await res.json();
-      document.getElementById("admin-list").innerHTML = posts.map((p) => `
+      if (!res.ok || !Array.isArray(posts)) return;
+      cachedPosts = posts;
+      const listEl = document.getElementById("admin-list");
+      if (!posts.length) {
+        listEl.innerHTML = `<p style="color:var(--muted); grid-column:1/-1;">No posts published yet.</p>`;
+        return;
+      }
+      listEl.innerHTML = posts.map((p) => `
         <article class="card">
           ${p.gdrive_image_id ? `<img src="${API_BASE}/api/image/${p.gdrive_image_id}" alt="" />` : ""}
           <div class="card-body">
-            <div class="card-meta">${p.category.toUpperCase()} • ${p.event_date || p.created_at.slice(0, 10)}</div>
+            <div class="card-meta">${p.category.toUpperCase()} • ${p.event_date || String(p.created_at || "").slice(0, 10)}</div>
             <h3>${p.title_en}</h3>
-            <p style="margin-bottom:0.75rem;">${p.title_km}</p>
-            <button class="btn-danger" onclick="deletePost('${p.id}')">Delete</button>
+            <p style="margin-bottom:0.85rem;">${p.title_km}</p>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button class="btn-primary" style="padding:0.45rem 0.9rem; font-size:0.85rem;" onclick="editPost('${p.id}')">Edit</button>
+              <button class="btn-danger" style="padding:0.45rem 0.9rem; font-size:0.85rem;" onclick="deletePost('${p.id}')">Delete</button>
+            </div>
           </div>
         </article>
       `).join("");
@@ -457,8 +551,7 @@
     document.getElementById("category-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const token = tokenInput.value.trim();
-      const status = document.getElementById("cat-status");
-      if (!token) return alert("Enter your Admin Token first.");
+      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
       const res = await fetch(`${API_BASE}/api/categories`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
@@ -470,25 +563,37 @@
           sort_order: Number(document.getElementById("cat_order").value) || 0,
         }),
       });
-      status.style.color = res.ok ? "green" : "#dc2626";
-      status.textContent = res.ok ? "Category created!" : "Failed";
-      if (res.ok) { e.target.reset(); loadCategories(); }
+      if (res.ok) {
+        notifySuccess("Category Created!", "Your new category is live.");
+        e.target.reset();
+        loadCategories();
+      } else {
+        notifyError("Failed", `Could not create category (${res.status}).`);
+      }
     });
 
     async function deleteCategory(id) {
       const token = tokenInput.value.trim();
-      if (!token || !confirm("Delete this category?")) return;
+      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
+      if (!(await confirmAction("Delete this category?"))) return;
       const res = await fetch(`${API_BASE}/api/categories/${id}`, { method: "DELETE", headers: { "Authorization": `Bearer ${token}` } });
-      if (res.ok) loadCategories();
+      if (res.ok) {
+        notifySuccess("Deleted!", "Category removed.");
+        loadCategories();
+      } else {
+        notifyError("Delete Failed", `Server returned status ${res.status}.`);
+      }
     }
 
     document.getElementById("post-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const token = tokenInput.value.trim();
-      const statusMsg = document.getElementById("status-msg");
-      if (!token) return alert("Enter your Admin Token first.");
-      const res = await fetch(`${API_BASE}/api/posts`, {
-        method: "POST",
+      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
+      const editId = document.getElementById("editing_post_id").value.trim();
+      const isEdit = Boolean(editId);
+
+      const res = await fetch(isEdit ? `${API_BASE}/api/posts/${editId}` : `${API_BASE}/api/posts`, {
+        method: isEdit ? "PUT" : "POST",
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
         body: JSON.stringify({
           category: document.getElementById("category").value,
@@ -511,16 +616,26 @@
           event_date: document.getElementById("event_date").value || null,
         }),
       });
-      statusMsg.style.color = res.ok ? "green" : "#dc2626";
-      statusMsg.textContent = res.ok ? "Published!" : "Failed";
-      if (res.ok) { e.target.reset(); quillKm.setText(""); quillEn.setText(""); toggleStaffFields(); loadPosts(); }
+      if (res.ok) {
+        notifySuccess(isEdit ? "Post Updated!" : "Post Published!", isEdit ? "Your changes have been saved." : "Your new post is now live.");
+        resetPostForm();
+        loadPosts();
+      } else {
+        notifyError(isEdit ? "Update Failed" : "Publish Failed", `Server returned status ${res.status}.`);
+      }
     });
 
     async function deletePost(id) {
       const token = tokenInput.value.trim();
-      if (!token || !confirm("Delete this post?")) return;
+      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
+      if (!(await confirmAction("Delete this post?"))) return;
       const res = await fetch(`${API_BASE}/api/posts/${id}`, { method: "DELETE", headers: { "Authorization": `Bearer ${token}` } });
-      if (res.ok) loadPosts();
+      if (res.ok) {
+        notifySuccess("Deleted!", "The post has been removed.");
+        loadPosts();
+      } else {
+        notifyError("Delete Failed", `Server returned status ${res.status}.`);
+      }
     }
 
     loadMenus();
