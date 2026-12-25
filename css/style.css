@@ -223,7 +223,9 @@ body { font-family: 'Kantumruy Pro', 'Inter', sans-serif; background: var(--bg);
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
+#welcome-img{
+  border-radius: 5px;
+}
 .dock-item:hover::after {
   opacity: 1;
   transform: translateX(-50%) translateY(0) scale(1);
