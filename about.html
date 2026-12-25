@@ -76,5 +76,68 @@
 
   <script src="js/config.js"></script>
   <script src="js/footer.js"></script>
+  <script src="js/config.js"></script>
+<script>
+  (async function () {
+    const lang = localStorage.getItem("lang") || "en";
+    const isKm = lang === "km";
+    document.documentElement.lang = lang;
+
+    // 1. Translate static headings & buttons on about.html
+    const staticText = {
+      brand: isKm ? "មជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគ ព្រៃវែង" : "RTTC Prey Veng",
+      back: isKm ? "← ត្រឡប់ទៅទំព័រដើម" : "← Back to Home",
+      heroTitle: isKm ? "អំពីមជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគ ព្រៃវែង" : "About RTTC Prey Veng",
+      heroDesc: isKm
+        ? "ប្រវត្តិ ចក្ខុវិស័យ បេសកកម្ម និងគុណតម្លៃស្នូលក្នុងការលើកកម្ពស់គុណភាពអប់រំគ្រូបង្រៀននៅកម្ពុជា។"
+        : "History, Vision, Mission, and Core Values dedicated to elevating teacher education quality across Cambodia.",
+      historyH: isKm ? "ប្រវត្តិរបស់យើង" : "Our History",
+      visionH: isKm ? "ចក្ខុវិស័យ" : "Vision",
+      missionH: isKm ? "បេសកកម្ម" : "Mission",
+      valuesH: isKm ? "គុណតម្លៃស្នូល" : "Core Values",
+    };
+
+    const setElText = (sel, text) => {
+      const el = document.querySelector(sel);
+      if (el) el.textContent = text;
+    };
+
+    setElText(".brand span", staticText.brand);
+    setElText(".btn-outline", staticText.back);
+    setElText("header.hero h1", staticText.heroTitle);
+    setElText("header.hero p", staticText.heroDesc);
+
+    document.querySelectorAll("h2.gradient-heading").forEach((h) => {
+      const t = h.textContent.trim().toLowerCase();
+      if (t.includes("history")) h.textContent = staticText.historyH;
+      else if (t.includes("vision")) h.textContent = staticText.visionH;
+      else if (t.includes("mission")) h.textContent = staticText.missionH;
+      else if (t.includes("values")) h.textContent = staticText.valuesH;
+    });
+
+    // 2. Load dynamic History, Vision, Mission from Cloudflare Worker API
+    try {
+      const apiBase = window.APP_CONFIG?.API_BASE || "";
+      if (!apiBase) return;
+      const res = await fetch(`${apiBase}/api/settings`);
+      if (!res.ok) return;
+      const s = await res.json();
+      if (!s) return;
+
+      const h = isKm ? (s.about_history_km || s.about_history_en) : (s.about_history_en || s.about_history_km);
+      const v = isKm ? (s.about_vision_km || s.about_vision_en) : (s.about_vision_en || s.about_vision_km);
+      const m = isKm ? (s.about_mission_km || s.about_mission_en) : (s.about_mission_en || s.about_mission_km);
+
+      const hEl = document.getElementById("about-history");
+      const vEl = document.getElementById("about-vision");
+      const mEl = document.getElementById("about-mission");
+      if (h && hEl) hEl.textContent = h;
+      if (v && vEl) vEl.textContent = v;
+      if (m && mEl) mEl.textContent = m;
+    } catch (e) {
+      console.warn("Could not load about content:", e);
+    }
+  })();
+</script>
 </body>
 </html>
