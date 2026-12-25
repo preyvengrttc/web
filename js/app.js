@@ -187,7 +187,7 @@ function renderStaff(level = "management") {
       email: p.email || "info@rttcpreyveng.edu.kh",
     }));
 
-  const items = dbStaff.length ? dbStaff : sampleStaff[level] || [];
+  const items = dbStaff;
   grid.innerHTML = items.map((person) => {
     const url = person.id
       ? `profile.html?id=${encodeURIComponent(person.id)}`
@@ -316,11 +316,11 @@ function initCarousel(slug) {
     badge: p.badge_text || slug.toUpperCase(),
     title: currentLang === "km" ? p.title_km : p.title_en,
     desc: currentLang === "km" ? p.content_km : p.content_en,
-    img: p.gdrive_image_id ? `${API_BASE}/api/image/${encodeURIComponent(p.gdrive_image_id)}` : sampleCourses[0].img,
+    img: p.gdrive_image_id ? `${API_BASE}/api/image/${encodeURIComponent(p.gdrive_image_id)}` : "",
     pdfId: p.pdf_gdrive_id || "",
   }));
 
-  const items = dbItems.length >= 2 ? dbItems : (slug === "program" ? sampleCourses : dbItems);
+  const items = dbItems;
   if (!items.length) return;
 
   // Removed "LMS Portal" button — only "View Detail" remains and opens Read-Only PDF Modal
