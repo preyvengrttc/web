@@ -198,7 +198,7 @@ function renderStaff(level = "management") {
       img: p.gdrive_image_id
         ? `${API_BASE}/api/image/${encodeURIComponent(p.gdrive_image_id)}`
         : "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
-      email: p.email || "info@rttcpreyveng.edu.kh",
+      email: p.email || "prey.veng.rttc@moeys.gov.kh",
     }));
 
   if (!dbStaff.length) {
