@@ -696,7 +696,7 @@
       document.getElementById("sg-submit-btn").textContent = "Save Staff Group";
       document.getElementById("sg-cancel-btn").style.display = "none";
     }
-    document.getElementById("sg-cancel-btn").addEventListener("click", resetStaffGroupForm);
+    document.getElementById("sg-cancel-btn")?.addEventListener("click", resetStaffGroupForm);
 
     function editStaffGroup(id) {
       const g = cachedStaffGroups.find((item) => item.id === id);
