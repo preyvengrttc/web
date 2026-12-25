@@ -117,7 +117,7 @@
       <button class="admin-nav-btn" data-target="panel-posts">📚 All Published Posts</button>
       <button class="admin-nav-btn" data-target="panel-categories">🗂 Dynamic Categories</button>
       <button class="admin-nav-btn" data-target="panel-menus">🧭 Nav & Floating Menus</button>
-        <button class="admin-nav-btn" data-target="panel-staff-groups">👥 Staff Groups</button>
+      <button class="admin-nav-btn" data-target="panel-staff-groups">👥 Staff Groups</button>
       <div class="admin-sidebar-title" style="margin-top:0.75rem;">Configuration</div>
       <button class="admin-nav-btn" data-target="panel-settings">⚙️ System Settings</button>
     </aside>
@@ -202,8 +202,9 @@
 
       <!-- TAB 3: Dynamic Categories -->
       <section class="panel admin-tab-panel" id="panel-categories">
-        <h2 class="gradient-heading">Manage Dynamic Categories (Grid / List / Carousel)</h2>
+        <h2 class="gradient-heading" id="cat-form-heading">Manage Dynamic Categories (Grid / List / Carousel)</h2>
         <form id="category-form" class="form-grid" style="margin-bottom:1.25rem;">
+          <input type="hidden" id="editing_cat_id" value="" />
           <div class="form-row">
             <div><label>Name (English)</label><input type="text" id="cat_name_en" required /></div>
             <div><label>Name (Khmer)</label><input type="text" id="cat_name_km" required /></div>
@@ -219,7 +220,8 @@
             <div><label>Sort Order</label><input type="number" id="cat_order" value="10" /></div>
           </div>
           <div>
-            <button type="submit" class="btn-primary">+ Create Category</button>
+            <button type="submit" class="btn-primary" id="cat-submit-btn">+ Create Category</button>
+            <button type="button" class="btn-danger" id="cat-cancel-btn" style="display:none; margin-left:0.5rem;">Cancel Edit</button>
             <span id="cat-status" style="margin-left:1rem; font-weight:600;"></span>
           </div>
         </form>
@@ -228,8 +230,9 @@
 
       <!-- TAB 4: Dynamic Menus -->
       <section class="panel admin-tab-panel" id="panel-menus">
-        <h2 class="gradient-heading">Manage Dynamic Menus (Nav Menu & Floating Dock)</h2>
+        <h2 class="gradient-heading" id="menu-form-heading">Manage Dynamic Menus (Nav Menu & Floating Dock)</h2>
         <form id="menu-form" class="form-grid" style="margin-bottom:1.25rem;">
+          <input type="hidden" id="editing_menu_id" value="" />
           <div class="form-row">
             <div>
               <label>Menu Type</label>
@@ -257,7 +260,8 @@
             <div><label>Sort Order</label><input type="number" id="menu_order" value="10" /></div>
           </div>
           <div>
-            <button type="submit" class="btn-primary">+ Add Menu Item</button>
+            <button type="submit" class="btn-primary" id="menu-submit-btn">+ Add Menu Item</button>
+            <button type="button" class="btn-danger" id="menu-cancel-btn" style="display:none; margin-left:0.5rem;">Cancel Edit</button>
             <span id="menu-status" style="margin-left:1rem; font-weight:600;"></span>
           </div>
         </form>
@@ -265,37 +269,38 @@
       </section>
 
       <!-- Panel: Dynamic Staff Groups -->
-<div class="admin-tab-panel" id="panel-staff-groups">
-  <div class="surface-box">
-    <div class="eyebrow">ACADEMIC STAFF TABS</div>
-    <h2 class="gradient-heading" id="sg-form-heading">Add / Edit Staff Group</h2>
-    <form id="staff-group-form">
-      <input type="hidden" id="editing_sg_id" value="" />
-      <div class="grid-2">
-        <div class="form-group"><label>Name (English)</label><input id="sg_name_en" placeholder="e.g. MANAGEMENT LEVEL" required /></div>
-        <div class="form-group"><label>Name (Khmer)</label><input id="sg_name_km" placeholder="ឧ. ថ្នាក់ដឹកនាំ" required /></div>
-      </div>
-      <div class="grid-2">
-        <div class="form-group"><label>Subtitle (English)</label><input id="sg_sub_en" placeholder="e.g. Directorate & Leadership" /></div>
-        <div class="form-group"><label>Subtitle (Khmer)</label><input id="sg_sub_km" placeholder="ឧ. គណៈគ្រប់គ្រង និងដឹកនាំ" /></div>
-      </div>
-      <div class="grid-3">
-        <div class="form-group"><label>Slug (matches post sub_category)</label><input id="sg_slug" placeholder="management" required /></div>
-        <div class="form-group"><label>Icon</label>
-          <select id="sg_icon">
-            <option value="user">User</option>
-            <option value="cap">Graduation Cap</option>
-            <option value="users">Users Group</option>
-          </select>
+      <div class="admin-tab-panel" id="panel-staff-groups">
+        <div class="surface-box">
+          <div class="eyebrow">ACADEMIC STAFF TABS</div>
+          <h2 class="gradient-heading" id="sg-form-heading">Add / Edit Staff Group</h2>
+          <form id="staff-group-form">
+            <input type="hidden" id="editing_sg_id" value="" />
+            <div class="grid-2">
+              <div class="form-group"><label>Name (English)</label><input id="sg_name_en" placeholder="e.g. MANAGEMENT LEVEL" required /></div>
+              <div class="form-group"><label>Name (Khmer)</label><input id="sg_name_km" placeholder="ឧ. ថ្នាក់ដឹកនាំ" required /></div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group"><label>Subtitle (English)</label><input id="sg_sub_en" placeholder="e.g. Directorate & Leadership" /></div>
+              <div class="form-group"><label>Subtitle (Khmer)</label><input id="sg_sub_km" placeholder="ឧ. គណៈគ្រប់គ្រង និងដឹកនាំ" /></div>
+            </div>
+            <div class="grid-3">
+              <div class="form-group"><label>Slug (matches post sub_category)</label><input id="sg_slug" placeholder="management" required /></div>
+              <div class="form-group"><label>Icon</label>
+                <select id="sg_icon">
+                  <option value="user">User</option>
+                  <option value="cap">Graduation Cap</option>
+                  <option value="users">Users Group</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Sort Order</label><input type="number" id="sg_order" value="0" /></div>
+            </div>
+            <button type="submit" class="btn-primary" id="sg-submit-btn">Save Staff Group</button>
+            <button type="button" class="btn-danger" id="sg-cancel-btn" style="display:none; margin-left:0.5rem;">Cancel Edit</button>
+          </form>
+          <div id="staff-group-list" style="margin-top:1.25rem; display:grid; gap:0.65rem;"></div>
         </div>
-        <div class="form-group"><label>Sort Order</label><input type="number" id="sg_order" value="0" /></div>
       </div>
-      <button type="submit" class="btn-primary" id="sg-submit-btn">Save Staff Group</button>
-      <button type="button" class="btn-danger" id="sg-cancel-btn" style="display:none; margin-left:0.5rem;">Cancel Edit</button>
-    </form>
-    <div id="staff-group-list" style="margin-top:1.25rem; display:grid; gap:0.65rem;"></div>
-  </div>
-</div>
+
       <!-- TAB 5: System Settings -->
       <section class="panel admin-tab-panel" id="panel-settings">
         <h2 class="gradient-heading">System Settings (Logo, Cover, KPI Stats, Footer & Map)</h2>
@@ -321,7 +326,7 @@
             <div><label>Map Longitude</label><input type="number" step="any" id="set_lng" placeholder="104.8891" required /></div>
           </div>
           <div>
-                        <hr style="margin:1.25rem 0; border:none; border-top:1px solid var(--border);" />
+            <hr style="margin:1.25rem 0; border:none; border-top:1px solid var(--border);" />
             <div class="eyebrow">WELCOME SECTION (HOME PAGE)</div>
             <div class="grid-2">
               <div class="form-group"><label>Welcome Title (English)</label><input id="set_welcome_title_en" /></div>
@@ -417,12 +422,13 @@
     function toggleStaffFields() {
       staffFieldsBox.style.display = categorySelect.value === "faculty" ? "block" : "none";
     }
-    categorySelect.addEventListener("change", toggleStaffFields);
+    categorySelect?.addEventListener("change", toggleStaffFields);
 
+    // ---------- POSTS (ADD / EDIT / DELETE) ----------
     let cachedPosts = [];
 
     function resetPostForm() {
-      document.getElementById("post-form").reset();
+      document.getElementById("post-form")?.reset();
       document.getElementById("editing_post_id").value = "";
       document.getElementById("post-form-heading").textContent = "Publish Post / Feature / Curriculum PDF / Staff";
       document.getElementById("post-submit-btn").textContent = "Publish Post";
@@ -432,7 +438,7 @@
       toggleStaffFields();
     }
 
-    document.getElementById("cancel-edit-btn").addEventListener("click", resetPostForm);
+    document.getElementById("cancel-edit-btn")?.addEventListener("click", resetPostForm);
 
     function editPost(id) {
       const p = cachedPosts.find((item) => item.id === id);
@@ -468,140 +474,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    async function loadSettings() {
-      const res = await fetch(`${API_BASE}/api/settings`);
-      if (!res.ok) return;
-      const s = await res.json();
-      if (!s) return;
-      document.getElementById("set_logo").value = s.logo_gdrive_id || "";
-      document.getElementById("set_cover").value = s.cover_gdrive_id || "";
-      document.getElementById("set_faculty").value = s.stat_faculty || "150+";
-      document.getElementById("set_courses").value = s.stat_courses || "85+";
-      document.getElementById("set_pubs").value = s.stat_pubs || "27+";
-      document.getElementById("set_innovations").value = s.stat_innovations || "2+";
-      document.getElementById("set_address").value = s.address || "";
-      document.getElementById("set_phone").value = s.phone || "";
-      document.getElementById("set_email").value = s.email || "";
-      document.getElementById("set_lat").value = s.map_lat ?? 11.5594;
-      document.getElementById("set_lng").value = s.map_lng ?? 104.8891;
-      document.getElementById("set_welcome_title_en").value = s.welcome_title_en || "";
-      document.getElementById("set_welcome_title_km").value = s.welcome_title_km || "";
-      document.getElementById("set_welcome_desc_en").value = s.welcome_desc_en || "";
-      document.getElementById("set_welcome_desc_km").value = s.welcome_desc_km || "";
-      document.getElementById("set_welcome_image").value = s.welcome_image_id || "";
-      document.getElementById("set_about_history_en").value = s.about_history_en || "";
-      document.getElementById("set_about_history_km").value = s.about_history_km || "";
-      document.getElementById("set_about_vision_en").value = s.about_vision_en || "";
-      document.getElementById("set_about_vision_km").value = s.about_vision_km || "";
-      document.getElementById("set_about_mission_en").value = s.about_mission_en || "";
-      document.getElementById("set_about_mission_km").value = s.about_mission_km || "";
-    }
-
-    document.getElementById("settings-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const token = tokenInput.value.trim();
-      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
-      const res = await fetch(`${API_BASE}/api/settings`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
-        body: JSON.stringify({
-          logo_link: document.getElementById("set_logo").value,
-          cover_link: document.getElementById("set_cover").value,
-          stat_faculty: document.getElementById("set_faculty").value,
-          stat_courses: document.getElementById("set_courses").value,
-          stat_pubs: document.getElementById("set_pubs").value,
-          stat_innovations: document.getElementById("set_innovations").value,
-          address: document.getElementById("set_address").value,
-          phone: document.getElementById("set_phone").value,
-          email: document.getElementById("set_email").value,
-          map_lat: Number(document.getElementById("set_lat").value),
-          map_lng: Number(document.getElementById("set_lng").value),
-          welcome_title_en: document.getElementById("set_welcome_title_en").value,
-          welcome_title_km: document.getElementById("set_welcome_title_km").value,
-          welcome_desc_en: document.getElementById("set_welcome_desc_en").value,
-          welcome_desc_km: document.getElementById("set_welcome_desc_km").value,
-          welcome_image_link: document.getElementById("set_welcome_image").value,
-          about_history_en: document.getElementById("set_about_history_en").value,
-          about_history_km: document.getElementById("set_about_history_km").value,
-          about_vision_en: document.getElementById("set_about_vision_en").value,
-          about_vision_km: document.getElementById("set_about_vision_km").value,
-          about_mission_en: document.getElementById("set_about_mission_en").value,
-          about_mission_km: document.getElementById("set_about_mission_km").value,
-        }),
-      });
-      if (res.ok) notifySuccess("Settings Saved!", "System settings have been updated.");
-      else notifyError("Save Failed", `Server returned status ${res.status}.`);
-    });
-
-    async function loadMenus() {
-      const res = await fetch(`${API_BASE}/api/menus`);
-      if (!res.ok) return;
-      const menus = await res.json();
-      if (!Array.isArray(menus)) return;
-      document.getElementById("menu-list").innerHTML = menus.map((m) => `
-        <div class="cat-chip">
-          <div>
-            <span class="badge-pill">${m.menu_type.toUpperCase()}</span>
-            <strong>${m.label_en}</strong> / ${m.label_km}
-            <small style="color:var(--muted); margin-left:0.4rem;">→ ${m.href}</small>
-          </div>
-          <button class="btn-danger" onclick="deleteMenu('${m.id}')">Delete</button>
-        </div>
-      `).join("");
-    }
-
-    document.getElementById("menu-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const token = tokenInput.value.trim();
-      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
-      const res = await fetch(`${API_BASE}/api/menus`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
-        body: JSON.stringify({
-          menu_type: document.getElementById("menu_type").value,
-          label_en: document.getElementById("menu_label_en").value,
-          label_km: document.getElementById("menu_label_km").value,
-          href: document.getElementById("menu_href").value,
-          icon_key: document.getElementById("menu_icon").value,
-          sort_order: Number(document.getElementById("menu_order").value) || 0,
-        }),
-      });
-      if (res.ok) {
-        notifySuccess("Menu Added!", "The menu item has been saved.");
-        e.target.reset();
-        loadMenus();
-      } else {
-        notifyError("Failed", `Could not add menu item (${res.status}).`);
-      }
-    });
-
-    async function deleteMenu(id) {
-      const token = tokenInput.value.trim();
-      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
-      if (!(await confirmAction("Delete this menu item?"))) return;
-      const res = await fetch(`${API_BASE}/api/menus/${id}`, { method: "DELETE", headers: { "Authorization": `Bearer ${token}` } });
-      if (res.ok) {
-        notifySuccess("Deleted!", "Menu item removed.");
-        loadMenus();
-      } else {
-        notifyError("Delete Failed", `Server returned status ${res.status}.`);
-      }
-    }
-
-    async function loadCategories() {
-      const res = await fetch(`${API_BASE}/api/categories`);
-      const cats = await res.json();
-      if (!res.ok || !Array.isArray(cats)) return;
-      document.getElementById("category").innerHTML = cats.map((c) => `<option value="${c.slug}">${c.name_en} (${c.display_mode.toUpperCase()})</option>`).join("");
-      document.getElementById("category-list").innerHTML = cats.map((c) => `
-        <div class="cat-chip">
-          <div><strong>${c.name_en}</strong> / ${c.name_km} <span class="badge-pill">${c.display_mode.toUpperCase()}</span></div>
-          <button class="btn-danger" onclick="deleteCategory('${c.id}')">Delete</button>
-        </div>
-      `).join("");
-      toggleStaffFields();
-    }
-
     async function loadPosts() {
       const res = await fetch(`${API_BASE}/api/posts`);
       const posts = await res.json();
@@ -628,44 +500,7 @@
       `).join("");
     }
 
-    document.getElementById("category-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const token = tokenInput.value.trim();
-      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
-      const res = await fetch(`${API_BASE}/api/categories`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
-        body: JSON.stringify({
-          name_en: document.getElementById("cat_name_en").value,
-          name_km: document.getElementById("cat_name_km").value,
-          slug: document.getElementById("cat_slug").value,
-          display_mode: document.getElementById("cat_mode").value,
-          sort_order: Number(document.getElementById("cat_order").value) || 0,
-        }),
-      });
-      if (res.ok) {
-        notifySuccess("Category Created!", "Your new category is live.");
-        e.target.reset();
-        loadCategories();
-      } else {
-        notifyError("Failed", `Could not create category (${res.status}).`);
-      }
-    });
-
-    async function deleteCategory(id) {
-      const token = tokenInput.value.trim();
-      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
-      if (!(await confirmAction("Delete this category?"))) return;
-      const res = await fetch(`${API_BASE}/api/categories/${id}`, { method: "DELETE", headers: { "Authorization": `Bearer ${token}` } });
-      if (res.ok) {
-        notifySuccess("Deleted!", "Category removed.");
-        loadCategories();
-      } else {
-        notifyError("Delete Failed", `Server returned status ${res.status}.`);
-      }
-    }
-
-    document.getElementById("post-form").addEventListener("submit", async (e) => {
+    document.getElementById("post-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const token = tokenInput.value.trim();
       if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
@@ -718,11 +553,257 @@
       }
     }
 
+    // ---------- SYSTEM SETTINGS ----------
+    async function loadSettings() {
+      const res = await fetch(`${API_BASE}/api/settings`);
+      if (!res.ok) return;
+      const s = await res.json();
+      if (!s) return;
+      document.getElementById("set_logo").value = s.logo_gdrive_id || "";
+      document.getElementById("set_cover").value = s.cover_gdrive_id || "";
+      document.getElementById("set_faculty").value = s.stat_faculty || "150+";
+      document.getElementById("set_courses").value = s.stat_courses || "85+";
+      document.getElementById("set_pubs").value = s.stat_pubs || "27+";
+      document.getElementById("set_innovations").value = s.stat_innovations || "2+";
+      document.getElementById("set_address").value = s.address || "";
+      document.getElementById("set_phone").value = s.phone || "";
+      document.getElementById("set_email").value = s.email || "";
+      document.getElementById("set_lat").value = s.map_lat ?? 11.5594;
+      document.getElementById("set_lng").value = s.map_lng ?? 104.8891;
+      document.getElementById("set_welcome_title_en").value = s.welcome_title_en || "";
+      document.getElementById("set_welcome_title_km").value = s.welcome_title_km || "";
+      document.getElementById("set_welcome_desc_en").value = s.welcome_desc_en || "";
+      document.getElementById("set_welcome_desc_km").value = s.welcome_desc_km || "";
+      document.getElementById("set_welcome_image").value = s.welcome_image_id || "";
+      document.getElementById("set_about_history_en").value = s.about_history_en || "";
+      document.getElementById("set_about_history_km").value = s.about_history_km || "";
+      document.getElementById("set_about_vision_en").value = s.about_vision_en || "";
+      document.getElementById("set_about_vision_km").value = s.about_vision_km || "";
+      document.getElementById("set_about_mission_en").value = s.about_mission_en || "";
+      document.getElementById("set_about_mission_km").value = s.about_mission_km || "";
+    }
 
+    document.getElementById("settings-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const token = tokenInput.value.trim();
+      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
+      const res = await fetch(`${API_BASE}/api/settings`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+        body: JSON.stringify({
+          logo_link: document.getElementById("set_logo").value,
+          cover_link: document.getElementById("set_cover").value,
+          stat_faculty: document.getElementById("set_faculty").value,
+          stat_courses: document.getElementById("set_courses").value,
+          stat_pubs: document.getElementById("set_pubs").value,
+          stat_innovations: document.getElementById("set_innovations").value,
+          address: document.getElementById("set_address").value,
+          phone: document.getElementById("set_phone").value,
+          email: document.getElementById("set_email").value,
+          map_lat: Number(document.getElementById("set_lat").value),
+          map_lng: Number(document.getElementById("set_lng").value),
+          welcome_title_en: document.getElementById("set_welcome_title_en").value,
+          welcome_title_km: document.getElementById("set_welcome_title_km").value,
+          welcome_desc_en: document.getElementById("set_welcome_desc_en").value,
+          welcome_desc_km: document.getElementById("set_welcome_desc_km").value,
+          welcome_image_link: document.getElementById("set_welcome_image").value,
+          about_history_en: document.getElementById("set_about_history_en").value,
+          about_history_km: document.getElementById("set_about_history_km").value,
+          about_vision_en: document.getElementById("set_about_vision_en").value,
+          about_vision_km: document.getElementById("set_about_vision_km").value,
+          about_mission_en: document.getElementById("set_about_mission_en").value,
+          about_mission_km: document.getElementById("set_about_mission_km").value,
+        }),
+      });
+      if (res.ok) notifySuccess("Settings Saved!", "System settings have been updated.");
+      else notifyError("Save Failed", `Server returned status ${res.status}.`);
+    });
+
+    // ---------- DYNAMIC MENUS (ADD / EDIT / DELETE) ----------
+    let cachedMenus = [];
+
+    function resetMenuForm() {
+      document.getElementById("menu-form")?.reset();
+      document.getElementById("editing_menu_id").value = "";
+      document.getElementById("menu-form-heading").textContent = "Manage Dynamic Menus (Nav Menu & Floating Dock)";
+      document.getElementById("menu-submit-btn").textContent = "+ Add Menu Item";
+      document.getElementById("menu-cancel-btn").style.display = "none";
+    }
+    document.getElementById("menu-cancel-btn")?.addEventListener("click", resetMenuForm);
+
+    function editMenu(id) {
+      const m = cachedMenus.find((item) => item.id === id);
+      if (!m) return notifyError("Not Found", "Could not find this menu item.");
+      document.getElementById("editing_menu_id").value = m.id;
+      document.getElementById("menu_type").value = m.menu_type || "nav";
+      document.getElementById("menu_label_en").value = m.label_en || "";
+      document.getElementById("menu_label_km").value = m.label_km || "";
+      document.getElementById("menu_href").value = m.href || "";
+      document.getElementById("menu_icon").value = m.icon_key || "book";
+      document.getElementById("menu_order").value = m.sort_order ?? 10;
+
+      document.getElementById("menu-form-heading").textContent = `Edit Menu: ${m.label_en}`;
+      document.getElementById("menu-submit-btn").textContent = "Update Menu Item";
+      document.getElementById("menu-cancel-btn").style.display = "inline-block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function loadMenus() {
+      const res = await fetch(`${API_BASE}/api/menus`);
+      if (!res.ok) return;
+      const menus = await res.json();
+      if (!Array.isArray(menus)) return;
+      cachedMenus = menus;
+      document.getElementById("menu-list").innerHTML = menus.map((m) => `
+        <div class="cat-chip">
+          <div>
+            <span class="badge-pill">${m.menu_type.toUpperCase()}</span>
+            <strong>${m.label_en}</strong> / ${m.label_km}
+            <small style="color:var(--muted); margin-left:0.4rem;">→ ${m.href}</small>
+          </div>
+          <div style="display:flex; gap:0.4rem;">
+            <button class="btn-primary" style="padding:0.35rem 0.75rem; font-size:0.82rem;" onclick="editMenu('${m.id}')">Edit</button>
+            <button class="btn-danger" style="padding:0.35rem 0.75rem; font-size:0.82rem;" onclick="deleteMenu('${m.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("menu-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const token = tokenInput.value.trim();
+      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
+      const editId = document.getElementById("editing_menu_id").value.trim();
+      const isEdit = Boolean(editId);
+
+      const res = await fetch(isEdit ? `${API_BASE}/api/menus/${editId}` : `${API_BASE}/api/menus`, {
+        method: isEdit ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+        body: JSON.stringify({
+          menu_type: document.getElementById("menu_type").value,
+          label_en: document.getElementById("menu_label_en").value,
+          label_km: document.getElementById("menu_label_km").value,
+          href: document.getElementById("menu_href").value,
+          icon_key: document.getElementById("menu_icon").value,
+          sort_order: Number(document.getElementById("menu_order").value) || 0,
+        }),
+      });
+      if (res.ok) {
+        notifySuccess(isEdit ? "Menu Updated!" : "Menu Added!", isEdit ? "Menu item updated successfully." : "The menu item has been saved.");
+        resetMenuForm();
+        loadMenus();
+      } else {
+        notifyError("Failed", `Could not ${isEdit ? "update" : "add"} menu item (${res.status}).`);
+      }
+    });
+
+    async function deleteMenu(id) {
+      const token = tokenInput.value.trim();
+      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
+      if (!(await confirmAction("Delete this menu item?"))) return;
+      const res = await fetch(`${API_BASE}/api/menus/${id}`, { method: "DELETE", headers: { "Authorization": `Bearer ${token}` } });
+      if (res.ok) {
+        notifySuccess("Deleted!", "Menu item removed.");
+        loadMenus();
+      } else {
+        notifyError("Delete Failed", `Server returned status ${res.status}.`);
+      }
+    }
+
+    // ---------- DYNAMIC CATEGORIES (ADD / EDIT / DELETE) ----------
+    let cachedCategories = [];
+
+    function resetCategoryForm() {
+      document.getElementById("category-form")?.reset();
+      document.getElementById("editing_cat_id").value = "";
+      document.getElementById("cat-form-heading").textContent = "Manage Dynamic Categories (Grid / List / Carousel)";
+      document.getElementById("cat-submit-btn").textContent = "+ Create Category";
+      document.getElementById("cat-cancel-btn").style.display = "none";
+    }
+    document.getElementById("cat-cancel-btn")?.addEventListener("click", resetCategoryForm);
+
+    function editCategory(id) {
+      const c = cachedCategories.find((item) => item.id === id);
+      if (!c) return notifyError("Not Found", "Could not find this category.");
+      document.getElementById("editing_cat_id").value = c.id;
+      document.getElementById("cat_name_en").value = c.name_en || "";
+      document.getElementById("cat_name_km").value = c.name_km || "";
+      document.getElementById("cat_slug").value = c.slug || "";
+      document.getElementById("cat_mode").value = c.display_mode || "grid";
+      document.getElementById("cat_order").value = c.sort_order ?? 10;
+
+      document.getElementById("cat-form-heading").textContent = `Edit Category: ${c.name_en}`;
+      document.getElementById("cat-submit-btn").textContent = "Update Category";
+      document.getElementById("cat-cancel-btn").style.display = "inline-block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function loadCategories() {
+      const res = await fetch(`${API_BASE}/api/categories`);
+      const cats = await res.json();
+      if (!res.ok || !Array.isArray(cats)) return;
+      cachedCategories = cats;
+      document.getElementById("category").innerHTML = cats.map((c) => `<option value="${c.slug}">${c.name_en} (${c.display_mode.toUpperCase()})</option>`).join("");
+      document.getElementById("category-list").innerHTML = cats.map((c) => `
+        <div class="cat-chip">
+          <div>
+            <strong>${c.name_en}</strong> / ${c.name_km}
+            <span class="badge-pill">${c.display_mode.toUpperCase()}</span>
+          </div>
+          <div style="display:flex; gap:0.4rem;">
+            <button class="btn-primary" style="padding:0.35rem 0.75rem; font-size:0.82rem;" onclick="editCategory('${c.id}')">Edit</button>
+            <button class="btn-danger" style="padding:0.35rem 0.75rem; font-size:0.82rem;" onclick="deleteCategory('${c.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+      toggleStaffFields();
+    }
+
+    document.getElementById("category-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const token = tokenInput.value.trim();
+      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
+      const editId = document.getElementById("editing_cat_id").value.trim();
+      const isEdit = Boolean(editId);
+
+      const res = await fetch(isEdit ? `${API_BASE}/api/categories/${editId}` : `${API_BASE}/api/categories`, {
+        method: isEdit ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+        body: JSON.stringify({
+          name_en: document.getElementById("cat_name_en").value,
+          name_km: document.getElementById("cat_name_km").value,
+          slug: document.getElementById("cat_slug").value,
+          display_mode: document.getElementById("cat_mode").value,
+          sort_order: Number(document.getElementById("cat_order").value) || 0,
+        }),
+      });
+      if (res.ok) {
+        notifySuccess(isEdit ? "Category Updated!" : "Category Created!", isEdit ? "Your changes have been saved." : "Your new category is live.");
+        resetCategoryForm();
+        loadCategories();
+      } else {
+        notifyError("Failed", `Could not ${isEdit ? "update" : "create"} category (${res.status}).`);
+      }
+    });
+
+    async function deleteCategory(id) {
+      const token = tokenInput.value.trim();
+      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
+      if (!(await confirmAction("Delete this category?"))) return;
+      const res = await fetch(`${API_BASE}/api/categories/${id}`, { method: "DELETE", headers: { "Authorization": `Bearer ${token}` } });
+      if (res.ok) {
+        notifySuccess("Deleted!", "Category removed.");
+        loadCategories();
+      } else {
+        notifyError("Delete Failed", `Server returned status ${res.status}.`);
+      }
+    }
+
+    // ---------- DYNAMIC STAFF GROUPS (ADD / EDIT / DELETE) ----------
     let cachedStaffGroups = [];
 
     function resetStaffGroupForm() {
-      document.getElementById("staff-group-form").reset();
+      document.getElementById("staff-group-form")?.reset();
       document.getElementById("editing_sg_id").value = "";
       document.getElementById("sg-form-heading").textContent = "Add / Edit Staff Group";
       document.getElementById("sg-submit-btn").textContent = "Save Staff Group";
