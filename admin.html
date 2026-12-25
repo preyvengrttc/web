@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Portal RTTC Prey Veng</title>
+  <title>Admin Portal — RTTC Prey Veng</title>
   <link rel="stylesheet" href="css/style.css" />
   <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
@@ -117,6 +117,7 @@
       <button class="admin-nav-btn" data-target="panel-posts">📚 All Published Posts</button>
       <button class="admin-nav-btn" data-target="panel-categories">🗂 Dynamic Categories</button>
       <button class="admin-nav-btn" data-target="panel-menus">🧭 Nav & Floating Menus</button>
+        <button class="admin-nav-btn" data-target="panel-staff-groups">👥 Staff Groups</button>
       <div class="admin-sidebar-title" style="margin-top:0.75rem;">Configuration</div>
       <button class="admin-nav-btn" data-target="panel-settings">⚙️ System Settings</button>
     </aside>
@@ -288,6 +289,31 @@
             <div><label>Map Longitude</label><input type="number" step="any" id="set_lng" placeholder="104.8891" required /></div>
           </div>
           <div>
+                        <hr style="margin:1.25rem 0; border:none; border-top:1px solid var(--border);" />
+            <div class="eyebrow">WELCOME SECTION (HOME PAGE)</div>
+            <div class="grid-2">
+              <div class="form-group"><label>Welcome Title (English)</label><input id="set_welcome_title_en" /></div>
+              <div class="form-group"><label>Welcome Title (Khmer)</label><input id="set_welcome_title_km" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group"><label>Welcome Description (English)</label><textarea id="set_welcome_desc_en" rows="2"></textarea></div>
+              <div class="form-group"><label>Welcome Description (Khmer)</label><textarea id="set_welcome_desc_km" rows="2"></textarea></div>
+            </div>
+            <div class="form-group"><label>Welcome Image (Google Drive Link or ID)</label><input id="set_welcome_image" placeholder="Paste Google Drive image link or ID" /></div>
+            <hr style="margin:1.25rem 0; border:none; border-top:1px solid var(--border);" />
+            <div class="eyebrow">ABOUT PAGE (HISTORY, VISION, MISSION)</div>
+            <div class="grid-2">
+              <div class="form-group"><label>Our History (English)</label><textarea id="set_about_history_en" rows="2"></textarea></div>
+              <div class="form-group"><label>Our History (Khmer)</label><textarea id="set_about_history_km" rows="2"></textarea></div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group"><label>Vision (English)</label><textarea id="set_about_vision_en" rows="2"></textarea></div>
+              <div class="form-group"><label>Vision (Khmer)</label><textarea id="set_about_vision_km" rows="2"></textarea></div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group"><label>Mission (English)</label><textarea id="set_about_mission_en" rows="2"></textarea></div>
+              <div class="form-group"><label>Mission (Khmer)</label><textarea id="set_about_mission_km" rows="2"></textarea></div>
+            </div>
             <button type="submit" class="btn-primary">Save System Settings</button>
             <span id="set-status" style="margin-left:1rem; font-weight:600;"></span>
           </div>
@@ -426,6 +452,17 @@
       document.getElementById("set_email").value = s.email || "";
       document.getElementById("set_lat").value = s.map_lat ?? 11.5594;
       document.getElementById("set_lng").value = s.map_lng ?? 104.8891;
+      document.getElementById("set_welcome_title_en").value = s.welcome_title_en || "";
+      document.getElementById("set_welcome_title_km").value = s.welcome_title_km || "";
+      document.getElementById("set_welcome_desc_en").value = s.welcome_desc_en || "";
+      document.getElementById("set_welcome_desc_km").value = s.welcome_desc_km || "";
+      document.getElementById("set_welcome_image").value = s.welcome_image_id || "";
+      document.getElementById("set_about_history_en").value = s.about_history_en || "";
+      document.getElementById("set_about_history_km").value = s.about_history_km || "";
+      document.getElementById("set_about_vision_en").value = s.about_vision_en || "";
+      document.getElementById("set_about_vision_km").value = s.about_vision_km || "";
+      document.getElementById("set_about_mission_en").value = s.about_mission_en || "";
+      document.getElementById("set_about_mission_km").value = s.about_mission_km || "";
     }
 
     document.getElementById("settings-form").addEventListener("submit", async (e) => {
@@ -447,6 +484,17 @@
           email: document.getElementById("set_email").value,
           map_lat: Number(document.getElementById("set_lat").value),
           map_lng: Number(document.getElementById("set_lng").value),
+          welcome_title_en: document.getElementById("set_welcome_title_en").value,
+          welcome_title_km: document.getElementById("set_welcome_title_km").value,
+          welcome_desc_en: document.getElementById("set_welcome_desc_en").value,
+          welcome_desc_km: document.getElementById("set_welcome_desc_km").value,
+          welcome_image_link: document.getElementById("set_welcome_image").value,
+          about_history_en: document.getElementById("set_about_history_en").value,
+          about_history_km: document.getElementById("set_about_history_km").value,
+          about_vision_en: document.getElementById("set_about_vision_en").value,
+          about_vision_km: document.getElementById("set_about_vision_km").value,
+          about_mission_en: document.getElementById("set_about_mission_en").value,
+          about_mission_km: document.getElementById("set_about_mission_km").value,
         }),
       });
       if (res.ok) notifySuccess("Settings Saved!", "System settings have been updated.");
@@ -638,7 +686,97 @@
       }
     }
 
+
+    let cachedStaffGroups = [];
+
+    function resetStaffGroupForm() {
+      document.getElementById("staff-group-form").reset();
+      document.getElementById("editing_sg_id").value = "";
+      document.getElementById("sg-form-heading").textContent = "Add / Edit Staff Group";
+      document.getElementById("sg-submit-btn").textContent = "Save Staff Group";
+      document.getElementById("sg-cancel-btn").style.display = "none";
+    }
+    document.getElementById("sg-cancel-btn").addEventListener("click", resetStaffGroupForm);
+
+    function editStaffGroup(id) {
+      const g = cachedStaffGroups.find((item) => item.id === id);
+      if (!g) return;
+      document.getElementById("editing_sg_id").value = g.id;
+      document.getElementById("sg_name_en").value = g.name_en || "";
+      document.getElementById("sg_name_km").value = g.name_km || "";
+      document.getElementById("sg_sub_en").value = g.subtitle_en || "";
+      document.getElementById("sg_sub_km").value = g.subtitle_km || "";
+      document.getElementById("sg_slug").value = g.slug || "";
+      document.getElementById("sg_icon").value = g.icon_key || "user";
+      document.getElementById("sg_order").value = g.sort_order || 0;
+      document.getElementById("sg-form-heading").textContent = `Edit Staff Group: ${g.name_en}`;
+      document.getElementById("sg-submit-btn").textContent = "Update Staff Group";
+      document.getElementById("sg-cancel-btn").style.display = "inline-block";
+    }
+
+    async function loadStaffGroups() {
+      const res = await fetch(`${API_BASE}/api/staff-groups`);
+      if (!res.ok) return;
+      const groups = await res.json();
+      if (!Array.isArray(groups)) return;
+      cachedStaffGroups = groups;
+      document.getElementById("staff-group-list").innerHTML = groups.map((g) => `
+        <div class="cat-chip">
+          <div>
+            <strong>${g.name_en}</strong> / ${g.name_km}
+            <span class="badge-pill">${g.slug}</span>
+          </div>
+          <div style="display:flex; gap:0.4rem;">
+            <button class="btn-primary" style="padding:0.35rem 0.75rem; font-size:0.82rem;" onclick="editStaffGroup('${g.id}')">Edit</button>
+            <button class="btn-danger" style="padding:0.35rem 0.75rem; font-size:0.82rem;" onclick="deleteStaffGroup('${g.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("staff-group-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const token = tokenInput.value.trim();
+      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
+      const editId = document.getElementById("editing_sg_id").value.trim();
+      const isEdit = Boolean(editId);
+      const res = await fetch(isEdit ? `${API_BASE}/api/staff-groups/${editId}` : `${API_BASE}/api/staff-groups`, {
+        method: isEdit ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+        body: JSON.stringify({
+          name_en: document.getElementById("sg_name_en").value,
+          name_km: document.getElementById("sg_name_km").value,
+          subtitle_en: document.getElementById("sg_sub_en").value,
+          subtitle_km: document.getElementById("sg_sub_km").value,
+          slug: document.getElementById("sg_slug").value,
+          icon_key: document.getElementById("sg_icon").value,
+          sort_order: Number(document.getElementById("sg_order").value) || 0,
+        }),
+      });
+      if (res.ok) {
+        notifySuccess(isEdit ? "Staff Group Updated!" : "Staff Group Added!");
+        resetStaffGroupForm();
+        loadStaffGroups();
+      } else {
+        notifyError("Failed", `Server returned status ${res.status}.`);
+      }
+    });
+
+    async function deleteStaffGroup(id) {
+      const token = tokenInput.value.trim();
+      if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
+      if (!(await confirmAction("Delete this staff group?"))) return;
+      const res = await fetch(`${API_BASE}/api/staff-groups/${id}`, { method: "DELETE", headers: { "Authorization": `Bearer ${token}` } });
+      if (res.ok) {
+        notifySuccess("Deleted!", "Staff group removed.");
+        loadStaffGroups();
+      } else {
+        notifyError("Delete Failed", `Server returned status ${res.status}.`);
+      }
+    }
+
     loadMenus();
+    loadStaffGroups();
     loadSettings();
     loadCategories();
     loadPosts();
