@@ -64,7 +64,7 @@ const translations = {
     hero_desc: "A center of excellence for teacher training, educational research, and lifelong professional development.",
     hero_cta: "Explore Programs", stat_faculty: "Faculty Members", stat_courses: "Academic Courses",
     stat_pubs: "Publications & Research", stat_innovations: "Student Innovations",
-    welcome_title: "WELCOME TO TEACHER EDUCATION COLLEGE (RTTC Prey Veng)",
+    welcome_title: "WELCOME TO REGIONAL TEACHER TRAINING CENTER (RTTC Prey Veng)",
     welcome_desc: "We offer bachelor-level education programs for Primary and Lower Secondary Teacher Education (12+4) and (BA+1). We conduct educational research and develop innovative digital learning systems.",
     welcome_cta: "Read Full History & Mission →", staff_eyebrow: "OUR ACADEMIC STAFF",
     staff_title: "FEATURED LECTURERS & MANAGEMENT", toggle: "ខ្មែរ",
