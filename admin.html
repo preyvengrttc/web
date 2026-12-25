@@ -264,6 +264,38 @@
         <div id="menu-list"></div>
       </section>
 
+      <!-- Panel: Dynamic Staff Groups -->
+<div class="admin-tab-panel" id="panel-staff-groups">
+  <div class="surface-box">
+    <div class="eyebrow">ACADEMIC STAFF TABS</div>
+    <h2 class="gradient-heading" id="sg-form-heading">Add / Edit Staff Group</h2>
+    <form id="staff-group-form">
+      <input type="hidden" id="editing_sg_id" value="" />
+      <div class="grid-2">
+        <div class="form-group"><label>Name (English)</label><input id="sg_name_en" placeholder="e.g. MANAGEMENT LEVEL" required /></div>
+        <div class="form-group"><label>Name (Khmer)</label><input id="sg_name_km" placeholder="ឧ. ថ្នាក់ដឹកនាំ" required /></div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group"><label>Subtitle (English)</label><input id="sg_sub_en" placeholder="e.g. Directorate & Leadership" /></div>
+        <div class="form-group"><label>Subtitle (Khmer)</label><input id="sg_sub_km" placeholder="ឧ. គណៈគ្រប់គ្រង និងដឹកនាំ" /></div>
+      </div>
+      <div class="grid-3">
+        <div class="form-group"><label>Slug (matches post sub_category)</label><input id="sg_slug" placeholder="management" required /></div>
+        <div class="form-group"><label>Icon</label>
+          <select id="sg_icon">
+            <option value="user">User</option>
+            <option value="cap">Graduation Cap</option>
+            <option value="users">Users Group</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Sort Order</label><input type="number" id="sg_order" value="0" /></div>
+      </div>
+      <button type="submit" class="btn-primary" id="sg-submit-btn">Save Staff Group</button>
+      <button type="button" class="btn-danger" id="sg-cancel-btn" style="display:none; margin-left:0.5rem;">Cancel Edit</button>
+    </form>
+    <div id="staff-group-list" style="margin-top:1.25rem; display:grid; gap:0.65rem;"></div>
+  </div>
+</div>
       <!-- TAB 5: System Settings -->
       <section class="panel admin-tab-panel" id="panel-settings">
         <h2 class="gradient-heading">System Settings (Logo, Cover, KPI Stats, Footer & Map)</h2>
@@ -734,7 +766,7 @@
       `).join("");
     }
 
-    document.getElementById("staff-group-form").addEventListener("submit", async (e) => {
+    document.getElementById("staff-group-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const token = tokenInput.value.trim();
       if (!token) return notifyError("Missing Token", "Please enter your Admin Token first.");
