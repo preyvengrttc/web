@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Primary Teacher Education (12+4) — RTTC Prey Veng</title>
-  <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap" rel="stylesheet" />
@@ -20,6 +19,7 @@
       --border: #e2e8f0;
     }
 
+    * { box-sizing: border-box; }
     body {
       font-family: "Kantumruy Pro", system-ui, -apple-system, sans-serif;
       background: var(--bg);
@@ -28,7 +28,7 @@
       line-height: 1.65;
     }
 
-    /* Simple Navbar matching about.html */
+    /* Clean Navbar matching about.html */
     .navbar {
       background: #ffffff;
       border-bottom: 1px solid var(--border);
@@ -99,13 +99,13 @@
     }
 
     /* Hero Banner */
-    .syllabus-hero {
+    .hero {
       background: linear-gradient(135deg, #003595 0%, #0284c7 100%);
       color: #fff;
       padding: 3rem 1.25rem;
       text-align: center;
     }
-    .syllabus-hero .eyebrow {
+    .hero .eyebrow {
       display: inline-block;
       background: rgba(255, 255, 255, 0.16);
       padding: 0.3rem 0.9rem;
@@ -115,39 +115,35 @@
       letter-spacing: 0.05em;
       margin-bottom: 0.85rem;
     }
-    .syllabus-hero h1 {
+    .hero h1 {
       margin: 0 auto 0.75rem;
       max-width: 820px;
       font-size: clamp(1.5rem, 3vw, 2.2rem);
       font-weight: 700;
       line-height: 1.4;
     }
-    .syllabus-hero p {
+    .hero p {
       margin: 0 auto;
-      max-width: 720px;
+      max-width: 760px;
       color: #e0f2fe;
       font-size: 0.98rem;
     }
 
-    /* Layout Container */
-    .page-wrap {
+    /* Main Container */
+    .main-wrap {
       max-width: 1200px;
       margin: 2rem auto 3.5rem;
       padding: 0 1.25rem;
-      display: grid;
-      grid-template-columns: 1fr 310px;
-      gap: 1.75rem;
-      align-items: start;
     }
-    .card-box {
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 1.5rem;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
     }
-    .card-box h2 {
+    .card h2 {
       margin: 0 0 1rem;
       color: var(--primary);
       font-size: 1.25rem;
@@ -155,88 +151,141 @@
       padding-left: 0.75rem;
     }
 
-    /* Filters & Search */
-    .controls-row {
+    /* Metric Grid */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .metric {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+    .metric .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .metric .val {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 0.25rem;
+    }
+
+    /* Progress Bar in Credit Table */
+    .bar-bg {
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 8px;
+      width: 120px;
+      display: inline-block;
+      vertical-align: middle;
+      overflow: hidden;
+      margin-right: 0.5rem;
+    }
+    .bar-fill {
+      background: linear-gradient(90deg, #0284c7, #003595);
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* Search & Filter */
+    .controls {
       display: flex;
       gap: 0.75rem;
       flex-wrap: wrap;
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
     }
-    .search-input, .year-select {
+    .controls input, .controls select {
       padding: 0.55rem 0.9rem;
       border: 1px solid var(--border);
       border-radius: 8px;
       font-family: inherit;
       font-size: 0.92rem;
     }
-    .search-input { flex: 1; min-width: 200px; }
+    .controls input { flex: 1; min-width: 220px; }
 
-    /* Table */
-    .table-wrap { overflow-x: auto; }
+    /* Area & Domain Headings */
+    .area-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      background: #fff;
+    }
+    .area-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 0.85rem 1.25rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .domain-title {
+      background: #f1f5f9;
+      border-left: 4px solid var(--accent);
+      padding: 0.6rem 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+      margin: 1rem 1rem 0.5rem;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; padding: 0 1rem 1rem; }
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.92rem;
     }
-    thead {
-      background: linear-gradient(90deg, #003595, #1e40af);
-      color: #fff;
-    }
-    th, td {
-      padding: 0.75rem 0.85rem;
-      border: 1px solid var(--border);
-      text-align: left;
-    }
-    th { white-space: nowrap; font-weight: 600; border-color: rgba(255,255,255,0.18); }
-    tbody tr:nth-child(even) { background: #f8fafc; }
-    tbody tr:hover { background: #eff6ff; }
-    .credit-col { text-align: center; font-weight: 700; color: var(--primary); }
-    .total-bar {
-      margin-top: 0.85rem;
-      text-align: right;
-      font-weight: 700;
-      color: var(--primary);
-      font-size: 0.96rem;
-    }
-
-    /* Sidebar */
-    .sidebar-sticky {
-      position: sticky;
-      top: 84px;
-    }
-    .fact-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.6rem 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 0.92rem;
-    }
-    .fact-item:last-child { border-bottom: none; }
-    .fact-label { color: var(--muted); }
-    .fact-val { font-weight: 700; color: var(--text); text-align: right; }
-
-    .jump-links {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-    .jump-links a {
-      text-decoration: none;
-      color: var(--primary);
-      background: #f1f5f9;
-      padding: 0.5rem 0.85rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .jump-links a:hover { background: #e0f2fe; }
-
-    .pdf-frame {
-      width: 100%;
-      height: 540px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+    thead th {
       background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      padding: 0.7rem 0.85rem;
+      border-bottom: 2px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    tbody tr:nth-child(even) td { background: #f8fafc; }
+    tbody tr:hover td { background: #eff6ff; }
+    .center { text-align: center; }
+    .right { text-align: right; }
+    tfoot td {
+      background: #f1f5f9;
+      font-weight: 700;
+      padding: 0.8rem 0.85rem;
+      border-top: 2px solid #cbd5e1;
+    }
+    .pill {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
     }
 
     footer {
@@ -248,16 +297,16 @@
       background: #fff;
     }
 
-    @media (max-width: 900px) {
-      .page-wrap { grid-template-columns: 1fr; }
-      .sidebar-sticky { position: static; }
+    @media (max-width: 768px) {
+      .metrics { grid-template-columns: 1fr; }
+      .bar-bg { display: none; }
       .brand span { font-size: 0.9rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Clean Navbar matching about.html -->
+  <!-- Simple Navbar matching about.html -->
   <nav class="navbar">
     <div class="container">
       <a href="index.html" class="brand">
@@ -271,108 +320,233 @@
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <header class="syllabus-hero">
-    <div class="eyebrow" id="hero-eyebrow">កម្មវិធីបណ្តុះបណ្តាល • ១២+៤</div>
+  <!-- Hero -->
+  <header class="hero">
+    <div class="eyebrow" id="hero-eyebrow">Academic Curriculum Framework • 12+4</div>
     <h1 id="hero-title">កម្មវិធីសិក្សាបណ្តុះបណ្តាលគ្រូបឋមសិក្សា (១២+៤)</h1>
     <p id="hero-desc">
-      បរិញ្ញាបត្រអប់រំកម្រិតបឋមសិក្សា — កម្មវិធីសិក្សារយៈពេល ៤ ឆ្នាំ (១២៦ ក្រេឌីត) រៀបចំឡើងដើម្បីបណ្តុះបណ្តាលគ្រូបង្រៀនប្រកបដោយសមត្ថភាពវិជ្ជាជីវៈ និងគរុកោសល្យទំនើប។
+      Bachelor of Education in Primary Education 12+4 — A 4-year credit-based professional teacher education curriculum framework preparing competent primary school educators.
     </p>
   </header>
 
-  <!-- Main Content -->
-  <main class="page-wrap">
-    <div>
-      <!-- Overview -->
-      <section class="card-box" id="overview">
-        <h2 id="overview-heading">ទិដ្ឋភាពទូទៅនៃកម្មវិធីសិក្សា</h2>
-        <p id="overview-text">
-          កម្មវិធីបណ្តុះបណ្តាលគ្រូបឋមសិក្សា (១២+៤) ផ្តោតលើការអភិវឌ្ឍចំណេះដឹងមូលដ្ឋាន វិធីសាស្ត្របង្រៀន ចិត្តវិទ្យាកុមារ ការប្រើប្រាស់បច្ចេកវិទ្យាព័ត៌មាន (ICT) ក្នុងការអប់រំ និងការចុះកម្មសិក្សាបង្រៀនផ្ទាល់នៅតាមសាលាបឋមសិក្សា។
-        </p>
-      </section>
-
-      <!-- Interactive Curriculum Table -->
-      <section class="card-box" id="curriculum-table">
-        <h2 id="table-heading">តារាងមុខវិជ្ជា និងក្រេឌីតតាមឆមាស</h2>
-        <div class="controls-row">
-          <input type="text" id="course-search" class="search-input" placeholder="ស្វែងរកកូដ ឬឈ្មោះមុខវិជ្ជា..." />
-          <select id="year-filter" class="year-select">
-            <option value="all">គ្រប់ឆ្នាំទាំងអស់ (Year 1–4)</option>
-            <option value="1">ឆ្នាំទី ១ (Year 1)</option>
-            <option value="2">ឆ្នាំទី ២ (Year 2)</option>
-            <option value="3">ឆ្នាំទី ៣ (Year 3)</option>
-            <option value="4">ឆ្នាំទី ៤ (Year 4)</option>
-          </select>
+  <main class="main-wrap">
+    <!-- Section 1: Program Overview -->
+    <section class="card">
+      <h2 id="overview-heading">ទិដ្ឋភាពទូទៅនៃកម្មវិធីសិក្សា (Program Overview)</h2>
+      <p id="overview-text" style="margin:0;">
+        កម្មវិធីសិក្សាបណ្តុះបណ្តាលគ្រូបឋមសិក្សាកម្រិតបរិញ្ញាបត្រ (១២+៤) មានគោលបំណងបណ្តុះបណ្តាលគរុនិស្សិតឱ្យមានចំណេះដឹង ជំនាញ គរុកោសល្យ និងវិជ្ជាជីវៈខ្ពស់ក្នុងការបង្រៀនកម្រិតបឋមសិក្សា ស្របតាមស្តង់ដារវិជ្ជាជីវៈគ្រូបង្រៀនសតវត្សទី២១។
+      </p>
+      <div class="metrics">
+        <div class="metric">
+          <div class="label" id="m-dur-lbl">Program Duration</div>
+          <div class="val" id="m-dur-val">4 Academic Years (8 Semesters)</div>
         </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th id="th-sem">ឆ្នាំ / ឆមាស</th>
-                <th id="th-code">កូដ</th>
-                <th id="th-name">ឈ្មោះមុខវិជ្ជា</th>
-                <th id="th-credit" class="credit-col">ក្រេឌីត</th>
-              </tr>
-            </thead>
-            <tbody id="syllabus-tbody"></tbody>
-          </table>
+        <div class="metric">
+          <div class="label" id="m-deg-lbl">Qualification Target</div>
+          <div class="val" id="m-deg-val">Bachelor of Education (B.Ed.) in Primary Education</div>
         </div>
-        <div class="total-bar" id="total-credits-label">សរុបក្រេឌីតដែលបង្ហាញ៖ 0</div>
-      </section>
-
-      <!-- Read-Only PDF Preview -->
-      <section class="card-box" id="pdf-section">
-        <h2 id="pdf-heading">ឯកសារកម្មវិធីសិក្សា (PDF Read-Only)</h2>
-        <p id="pdf-note" style="color:var(--muted); font-size:0.9rem; margin-top:0;">
-          បញ្ចូល Google Drive PDF File ID នៅក្នុង <code>const PDF_FILE_ID = "..."</code> ដើម្បីបង្ហាញឯកសារពេញលេញ។
-        </p>
-        <iframe id="pdf-frame" class="pdf-frame" src="about:blank" title="Course Syllabus PDF" allow="autoplay"></iframe>
-      </section>
-    </div>
-
-    <!-- Sticky Sidebar -->
-    <aside class="sidebar-sticky">
-      <div class="card-box">
-        <h2 id="facts-heading">ព័ត៌មានសង្ខេប</h2>
-        <div class="fact-item"><span class="fact-label" id="fl-degree">កម្រិត</span><span class="fact-val" id="fv-degree">បរិញ្ញាបត្រអប់រំ (B.Ed)</span></div>
-        <div class="fact-item"><span class="fact-label" id="fl-duration">រយៈពេល</span><span class="fact-val" id="fv-duration">៤ ឆ្នាំ (៨ ឆមាស)</span></div>
-        <div class="fact-item"><span class="fact-label" id="fl-credits">ក្រេឌីតសរុប</span><span class="fact-val">126</span></div>
-        <div class="fact-item"><span class="fact-label" id="fl-campus">ទីតាំង</span><span class="fact-val" id="fv-campus">RTTC ខេត្តព្រៃវែង</span></div>
-      </div>
-
-      <div class="card-box">
-        <h2 id="jump-heading">ទៅកាន់ផ្នែក</h2>
-        <div class="jump-links">
-          <a href="#overview" id="jl-overview">ទិដ្ឋភាពទូទៅ</a>
-          <a href="#curriculum-table" id="jl-table">តារាងមុខវិជ្ជា</a>
-          <a href="#pdf-section" id="jl-pdf">ឯកសារ PDF</a>
+        <div class="metric">
+          <div class="label" id="m-cred-lbl">Total Credit Weight</div>
+          <div class="val">125 Credits</div>
         </div>
       </div>
-    </aside>
+    </section>
+
+    <!-- Section 2: Credit Distribution -->
+    <section class="card">
+      <h2 id="dist-heading">រចនាសម្ព័ន្ធកម្មវិធីសិក្សា និងក្រេឌីត (Credit Distribution)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th id="th-area">Subject Area Name</th>
+              <th class="center" id="th-acred">Area Credits</th>
+              <th class="right" id="th-weight">Credit Weight (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Education Studies</strong></td>
+              <td class="center"><span class="pill">30 Credits</span></td>
+              <td class="right"><span class="bar-bg"><span class="bar-fill" style="width:24%;"></span></span>24%</td>
+            </tr>
+            <tr>
+              <td><strong>Subject Knowledge</strong></td>
+              <td class="center"><span class="pill">22 Credits</span></td>
+              <td class="right"><span class="bar-bg"><span class="bar-fill" style="width:17.6%;"></span></span>17.6%</td>
+            </tr>
+            <tr>
+              <td><strong>Curriculum Studies</strong></td>
+              <td class="center"><span class="pill">45 Credits</span></td>
+              <td class="right"><span class="bar-bg"><span class="bar-fill" style="width:36%;"></span></span>36%</td>
+            </tr>
+            <tr>
+              <td><strong>Practicum</strong></td>
+              <td class="center"><span class="pill">22 Credits</span></td>
+              <td class="right"><span class="bar-bg"><span class="bar-fill" style="width:17.6%;"></span></span>17.6%</td>
+            </tr>
+            <tr>
+              <td><strong>Research</strong></td>
+              <td class="center"><span class="pill">6 Credits</span></td>
+              <td class="right"><span class="bar-bg"><span class="bar-fill" style="width:4.8%;"></span></span>4.8%</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td id="tf-total">Total Curriculum Credits</td>
+              <td class="center">125 Credits</td>
+              <td class="right">100.0%</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Full Course Syllabus Catalog (41 Courses) -->
+    <section class="card">
+      <h2 id="catalog-heading">បញ្ជីមុខវិជ្ជាទាំងអស់ (Course Syllabus Catalog — 41 Courses)</h2>
+      <div class="controls">
+        <input type="text" id="search-input" placeholder="Search course title, area, or domain..." />
+        <select id="area-filter">
+          <option value="all">All Subject Areas (5)</option>
+          <option value="Curriculum Studies">Curriculum Studies</option>
+          <option value="Education Studies">Education Studies</option>
+          <option value="Practicum">Practicum</option>
+          <option value="Research">Research</option>
+          <option value="Subject Knowledge">Subject Knowledge</option>
+        </select>
+      </div>
+      <div id="catalog-container"></div>
+    </section>
   </main>
 
   <footer>
     © <span id="year"></span> RTTC Prey Veng — Regional Teacher Training Center
   </footer>
 
-  <script src="js/config.js"></script>
   <script>
-    // Optional: Put your Google Drive PDF File ID here to show it in the embedded viewer
-    const PDF_FILE_ID = "";
-
-    const courses = [
-      { year: 1, sem_km: "ឆ្នាំទី១ - ឆមាស១", sem_en: "Year 1 - Sem 1", code: "EDU101", km: "មូលដ្ឋានគ្រឹះនៃការអប់រំ", en: "Foundations of Education", credits: 3 },
-      { year: 1, sem_km: "ឆ្នាំទី១ - ឆមាស១", sem_en: "Year 1 - Sem 1", code: "ICT102", km: "អក្ខរកម្មឌីជីថលសម្រាប់គ្រូបង្រៀន", en: "Digital Literacy for Teachers", credits: 3 },
-      { year: 1, sem_km: "ឆ្នាំទី១ - ឆមាស១", sem_en: "Year 1 - Sem 1", code: "KHM103", km: "ភាសាខ្មែរ និងវិធីសាស្ត្របង្រៀន", en: "Khmer Language & Pedagogy", credits: 3 },
-      { year: 1, sem_km: "ឆ្នាំទី១ - ឆមាស២", sem_en: "Year 1 - Sem 2", code: "PSY104", km: "ចិត្តវិទ្យាកុមារ និងការអភិវឌ្ឍ", en: "Child Development & Psychology", credits: 3 },
-      { year: 1, sem_km: "ឆ្នាំទី១ - ឆមាស២", sem_en: "Year 1 - Sem 2", code: "MAT105", km: "គណិតវិទ្យាបឋមសិក្សា", en: "Primary Mathematics", credits: 3 },
-      { year: 2, sem_km: "ឆ្នាំទី២ - ឆមាស១", sem_en: "Year 2 - Sem 1", code: "PED201", km: "វិធីសាស្ត្របង្រៀនទូទៅ", en: "General Teaching Methodology", credits: 3 },
-      { year: 2, sem_km: "ឆ្នាំទី២ - ឆមាស២", sem_en: "Year 2 - Sem 2", code: "SCI202", km: "វិទ្យាសាស្ត្រ និងការសិក្សាសង្គម", en: "Science & Social Studies", credits: 3 },
-      { year: 3, sem_km: "ឆ្នាំទី៣ - ឆមាស១", sem_en: "Year 3 - Sem 1", code: "ASS301", km: "ការវាយតម្លៃការសិក្សា", en: "Educational Assessment", credits: 3 },
-      { year: 3, sem_km: "ឆ្នាំទី៣ - ឆមាស២", sem_en: "Year 3 - Sem 2", code: "RES302", km: "វិធីសាស្ត្រស្រាវជ្រាវអប់រំ", en: "Educational Research Methods", credits: 3 },
-      { year: 4, sem_km: "ឆ្នាំទី៤ - ឆមាស១", sem_en: "Year 4 - Sem 1", code: "PRC401", km: "កម្មសិក្សាបង្រៀន (Practicum I)", en: "Teaching Practicum I", credits: 6 },
-      { year: 4, sem_km: "ឆ្នាំទី៤ - ឆមាស២", sem_en: "Year 4 - Sem 2", code: "PRC402", km: "កម្មសិក្សាបង្រៀន និងសារណាបញ្ចប់", en: "Teaching Practicum II & Thesis", credits: 6 }
+    const syllabusData = [
+      {
+        area: "Curriculum Studies",
+        domains: [
+          {
+            name: "Foreign Languages",
+            courses: [
+              { title: "Teaching Khmer Language: Reading and Writing for Grade 1", year: "Year 2", sem: "Semester 1" },
+              { title: "Teaching Khmer Language: Reading and Writing for Grades 2-3", year: "Year 2", sem: "Semester 2" },
+              { title: "Teaching English in Primary Education", year: "Year 3", sem: "Semester 1" },
+              { title: "Teaching Khmer Language for Grades 4 to 6", year: "Year 3", sem: "Semester 2" },
+              { title: "Assessment of Khmer Language learning in primary Education", year: "Year 4", sem: "Semester 2" }
+            ]
+          },
+          {
+            name: "Mathematics",
+            courses: [
+              { title: "Teaching and Learning Mathematics I", year: "Year 1", sem: "Semester 1" },
+              { title: "Teaching and Learning Mathematics II", year: "Year 2", sem: "Semester 1" },
+              { title: "Teaching and Learning Mathematics III", year: "Year 3", sem: "Semester 1" },
+              { title: "Assessment of Mathematics Learning in Primary Education", year: "Year 4", sem: "Semester 1" }
+            ]
+          },
+          {
+            name: "Pedagoy",
+            courses: [
+              { title: "Curriculum Study and Science Practice in Primary Education", year: "Year 2", sem: "Semester 1" },
+              { title: "Pedagogy and Assessment of Science in Primary Education", year: "Year 3", sem: "Semester 1" },
+              { title: "Innovation in Designing and Implementing Science Projects in Primary Education", year: "Year 4", sem: "Semester 1" }
+            ]
+          },
+          {
+            name: "Social Science",
+            courses: [
+              { title: "Teaching and Learning Social Studies in Primary Education", year: "Year 2", sem: "Semester 1" },
+              { title: "Concept and Arts Education (Drawing and Handicrafts)", year: "Year 2", sem: "Semester 2" },
+              { title: "Concept and Arts Education (Music and Dance)", year: "Year 3", sem: "Semester 2" },
+              { title: "Teaching Methods and Assessment of Social Studies Learning in Primary Education", year: "-", sem: "-" }
+            ]
+          }
+        ]
+      },
+      {
+        area: "Education Studies",
+        domains: [
+          {
+            name: "General",
+            courses: [
+              { title: "Curriculum Foundations and Practice", year: "Year 1", sem: "Semester 1" },
+              { title: "Pedagogy and Teaching", year: "Year 1", sem: "Semester 1" },
+              { title: "Use of ICT in Teaching and Learning I", year: "Year 1", sem: "Semester 1" },
+              { title: "Educational Psychology: Theory and Practice for learning and teaching (I & II)", year: "Year 1", sem: "Semester 2" },
+              { title: "Foundations of Education", year: "Year 1", sem: "Semester 2" },
+              { title: "Use of ICT for Teaching and Learning II", year: "Year 2", sem: "Semester 1" },
+              { title: "AI for ICT Education", year: "-", sem: "-" },
+              { title: "Health and Physical Education", year: "-", sem: "-" },
+              { title: "Learning Assessment", year: "-", sem: "-" },
+              { title: "Life Skills, Climate Change, Library, and Reading Literacy", year: "-", sem: "-" },
+              { title: "Professional Practice and Reflection", year: "-", sem: "-" }
+            ]
+          }
+        ]
+      },
+      {
+        area: "Practicum",
+        domains: [
+          {
+            name: "Practicum",
+            courses: [
+              { title: "School Experience", year: "-", sem: "-" },
+              { title: "Teaching Assistantship", year: "-", sem: "-" },
+              { title: "Teaching Practice I", year: "-", sem: "-" },
+              { title: "Teaching Practice II", year: "-", sem: "-" }
+            ]
+          }
+        ]
+      },
+      {
+        area: "Research",
+        domains: [
+          {
+            name: "Research",
+            courses: [
+              { title: "Action Research Project", year: "-", sem: "-" },
+              { title: "Educational Research", year: "-", sem: "-" }
+            ]
+          }
+        ]
+      },
+      {
+        area: "Subject Knowledge",
+        domains: [
+          {
+            name: "Khmer Language",
+            courses: [
+              { title: "Fundamentals of Khmer Literature (Grammar and Essay Writing)", year: "-", sem: "-" },
+              { title: "Fundamentals of Khmer Literature (Literature and Composition)", year: "-", sem: "-" }
+            ]
+          },
+          {
+            name: "Mathematics",
+            courses: [
+              { title: "Fundamentals of Mathematics in Primary Education", year: "-", sem: "-" },
+              { title: "Mathematics Enrichment", year: "-", sem: "-" }
+            ]
+          },
+          {
+            name: "Science",
+            courses: [
+              { title: "Fundamentals of Science in Primary Education (Physics, Chemistry, Biology)", year: "-", sem: "-" },
+              { title: "Primary of Science in Primary Education (Earth and Environmental Science)", year: "-", sem: "-" }
+            ]
+          },
+          {
+            name: "Social Studies",
+            courses: [
+              { title: "Fundamentals of Social Studies (History, Geography)", year: "Year 1", sem: "Semester 1" },
+              { title: "Fundamentals of Social Studies (Morals civics, Home Economics)", year: "Year 2", sem: "Semester 2" }
+            ]
+          }
+        ]
+      }
     ];
 
     let lang = localStorage.getItem("lang") || "km";
@@ -382,134 +556,107 @@
         brand: "មជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគ ព្រៃវែង",
         back: "← ត្រឡប់ទៅទំព័រដើម",
         toggle: "EN",
-        eyebrow: "កម្មវិធីបណ្តុះបណ្តាល • ១២+៤",
         heroTitle: "កម្មវិធីសិក្សាបណ្តុះបណ្តាលគ្រូបឋមសិក្សា (១២+៤)",
-        heroDesc: "បរិញ្ញាបត្រអប់រំកម្រិតបឋមសិក្សា — កម្មវិធីសិក្សារយៈពេល ៤ ឆ្នាំ (១២៦ ក្រេឌីត) រៀបចំឡើងដើម្បីបណ្តុះបណ្តាលគ្រូបង្រៀនប្រកបដោយសមត្ថភាពវិជ្ជាជីវៈ និងគរុកោសល្យទំនើប។",
         overviewH: "ទិដ្ឋភាពទូទៅនៃកម្មវិធីសិក្សា",
-        overviewT: "កម្មវិធីបណ្តុះបណ្តាលគ្រូបឋមសិក្សា (១២+៤) ផ្តោតលើការអភិវឌ្ឍចំណេះដឹងមូលដ្ឋាន វិធីសាស្ត្របង្រៀន ចិត្តវិទ្យាកុមារ ការប្រើប្រាស់បច្ចេកវិទ្យាព័ត៌មាន (ICT) ក្នុងការអប់រំ និងការចុះកម្មសិក្សាបង្រៀនផ្ទាល់នៅតាមសាលាបឋមសិក្សា។",
-        tableH: "តារាងមុខវិជ្ជា និងក្រេឌីតតាមឆមាស",
-        searchPh: "ស្វែងរកកូដ ឬឈ្មោះមុខវិជ្ជា...",
-        thSem: "ឆ្នាំ / ឆមាស",
-        thCode: "កូដ",
-        thName: "ឈ្មោះមុខវិជ្ជា",
-        thCredit: "ក្រេឌីត",
-        totalPrefix: "សរុបក្រេឌីតដែលបង្ហាញ៖ ",
-        pdfH: "ឯកសារកម្មវិធីសិក្សា (PDF Read-Only)",
-        factsH: "ព័ត៌មានសង្ខេប",
-        flDegree: "កម្រិត",
-        fvDegree: "បរិញ្ញាបត្រអប់រំ (B.Ed)",
-        flDuration: "រយៈពេល",
-        fvDuration: "៤ ឆ្នាំ (៨ ឆមាស)",
-        flCredits: "ក្រេឌីតសរុប",
-        flCampus: "ទីតាំង",
-        fvCampus: "RTTC ខេត្តព្រៃវែង",
-        jumpH: "ទៅកាន់ផ្នែក",
-        jlOverview: "ទិដ្ឋភាពទូទៅ",
-        jlTable: "តារាងមុខវិជ្ជា",
-        jlPdf: "ឯកសារ PDF",
-        empty: "រកមិនឃើញមុខវិជ្ជាទេ។"
+        distH: "រចនាសម្ព័ន្ធកម្មវិធីសិក្សា និងក្រេឌីត",
+        catalogH: "បញ្ជីមុខវិជ្ជាទាំងអស់ (៤១ មុខវិជ្ជា)",
+        searchPh: "ស្វែងរកឈ្មោះមុខវិជ្ជា ឬផ្នែក...",
+        overviewText: "កម្មវិធីសិក្សាបណ្តុះបណ្តាលគ្រូបឋមសិក្សាកម្រិតបរិញ្ញាបត្រ (១២+៤) មានគោលបំណងបណ្តុះបណ្តាលគរុនិស្សិតឱ្យមានចំណេះដឹង ជំនាញ គរុកោសល្យ និងវិជ្ជាជីវៈខ្ពស់ក្នុងការបង្រៀនកម្រិតបឋមសិក្សា ស្របតាមស្តង់ដារវិជ្ជាជីវៈគ្រូបង្រៀនសតវត្សទី២១។"
       },
       en: {
         brand: "RTTC Prey Veng",
         back: "← Back to Home",
         toggle: "ខ្មែរ",
-        eyebrow: "DEGREE PROGRAM • 12+4",
         heroTitle: "Primary Teacher Education Program (12+4)",
-        heroDesc: "Bachelor of Education in Primary Education — A 4-year credit-based program (126 credits) preparing competent, modern primary school educators.",
-        overviewH: "Program Overview",
-        overviewT: "The Primary Teacher Education (12+4) curriculum equips student teachers with foundational subject knowledge, child psychology, modern pedagogy, educational ICT, and supervised classroom teaching practicum.",
-        tableH: "Course & Credit Table by Semester",
-        searchPh: "Search by course code or title...",
-        thSem: "Year / Semester",
-        thCode: "Code",
-        thName: "Course Title",
-        thCredit: "Credits",
-        totalPrefix: "Displayed Credits Total: ",
-        pdfH: "Course Syllabus Document (PDF Read-Only)",
-        factsH: "Quick Facts",
-        flDegree: "Degree",
-        fvDegree: "Bachelor of Education (B.Ed)",
-        flDuration: "Duration",
-        fvDuration: "4 Years (8 Semesters)",
-        flCredits: "Total Credits",
-        flCampus: "Campus",
-        fvCampus: "RTTC Prey Veng",
-        jumpH: "Quick Jump",
-        jlOverview: "Overview",
-        jlTable: "Curriculum Table",
-        jlPdf: "PDF Document",
-        empty: "No matching courses found."
+        overviewH: "Program Overview & Description",
+        distH: "Curriculum Structure & Subject Area Credit Distribution",
+        catalogH: "Course Syllabus Catalog (41 Courses)",
+        searchPh: "Search course title, area, or domain...",
+        overviewText: "Bachelor of Education in Primary Education 12+4 — A 4-year credit-based professional teacher education curriculum framework preparing competent primary school educators."
       }
     };
-
-    function renderTable() {
-      const q = (document.getElementById("course-search").value || "").toLowerCase().trim();
-      const yr = document.getElementById("year-filter").value;
-      const isKm = lang === "km";
-
-      const filtered = courses.filter((c) => {
-        const matchYear = yr === "all" || String(c.year) === yr;
-        const text = `${c.code} ${c.km} ${c.en} ${c.sem_km} ${c.sem_en}`.toLowerCase();
-        return matchYear && (!q || text.includes(q));
-      });
-
-      const tbody = document.getElementById("syllabus-tbody");
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b; padding:1.25rem;">${i18n[lang].empty}</td></tr>`;
-      } else {
-        tbody.innerHTML = filtered.map((c) => `
-          <tr>
-            <td>${isKm ? c.sem_km : c.sem_en}</td>
-            <td><strong>${c.code}</strong></td>
-            <td>${isKm ? c.km : c.en}</td>
-            <td class="credit-col">${c.credits}</td>
-          </tr>
-        `).join("");
-      }
-
-      const sum = filtered.reduce((acc, c) => acc + c.credits, 0);
-      document.getElementById("total-credits-label").textContent = i18n[lang].totalPrefix + sum;
-    }
 
     function applyLang() {
       const t = i18n[lang] || i18n.km;
       document.documentElement.lang = lang;
+      document.getElementById("nav-brand").textContent = t.brand;
+      document.getElementById("back-home-btn").textContent = t.back;
+      document.getElementById("lang-toggle").textContent = t.toggle;
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("overview-heading").textContent = t.overviewH;
+      document.getElementById("dist-heading").textContent = t.distH;
+      document.getElementById("catalog-heading").textContent = t.catalogH;
+      document.getElementById("overview-text").textContent = t.overviewText;
+      document.getElementById("search-input").placeholder = t.searchPh;
+    }
 
-      const map = {
-        "nav-brand": t.brand,
-        "back-home-btn": t.back,
-        "lang-toggle": t.toggle,
-        "hero-eyebrow": t.eyebrow,
-        "hero-title": t.heroTitle,
-        "hero-desc": t.heroDesc,
-        "overview-heading": t.overviewH,
-        "overview-text": t.overviewT,
-        "table-heading": t.tableH,
-        "th-sem": t.thSem,
-        "th-code": t.thCode,
-        "th-name": t.thName,
-        "th-credit": t.thCredit,
-        "pdf-heading": t.pdfH,
-        "facts-heading": t.factsH,
-        "fl-degree": t.flDegree,
-        "fv-degree": t.fvDegree,
-        "fl-duration": t.flDuration,
-        "fv-duration": t.fvDuration,
-        "fl-credits": t.flCredits,
-        "fl-campus": t.flCampus,
-        "fv-campus": t.fvCampus,
-        "jump-heading": t.jumpH,
-        "jl-overview": t.jlOverview,
-        "jl-table": t.jlTable,
-        "jl-pdf": t.jlPdf
-      };
+    function renderCatalog() {
+      const q = (document.getElementById("search-input").value || "").toLowerCase().trim();
+      const areaSel = document.getElementById("area-filter").value;
+      const container = document.getElementById("catalog-container");
 
-      Object.entries(map).forEach(([id, val]) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = val;
-      });
-      document.getElementById("course-search").placeholder = t.searchPh;
-      renderTable();
+      const html = syllabusData
+        .filter((a) => areaSel === "all" || a.area === areaSel)
+        .map((a) => {
+          const domainsHtml = a.domains
+            .map((d) => {
+              const filtered = d.courses.filter(
+                (c) =>
+                  !q ||
+                  c.title.toLowerCase().includes(q) ||
+                  d.name.toLowerCase().includes(q) ||
+                  a.area.toLowerCase().includes(q)
+              );
+              if (!filtered.length) return "";
+              return `
+                <div class="domain-title">
+                  <span>Domain: ${d.name}</span>
+                  <span>${filtered.length} Courses</span>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th class="center" style="width:60px;">No.</th>
+                        <th>Course Syllabus Name</th>
+                        <th class="center" style="width:120px;">Year</th>
+                        <th class="center" style="width:130px;">Semester</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${filtered
+                        .map(
+                          (c, idx) => `
+                        <tr>
+                          <td class="center">${idx + 1}</td>
+                          <td><strong>${c.title}</strong></td>
+                          <td class="center"><span class="pill">${c.year}</span></td>
+                          <td class="center"><span class="pill">${c.sem}</span></td>
+                        </tr>
+                      `
+                        )
+                        .join("")}
+                    </tbody>
+                  </table>
+                </div>
+              `;
+            })
+            .join("");
+
+          if (!domainsHtml) return "";
+          return `
+            <div class="area-box">
+              <div class="area-header">
+                <span>${a.area}</span>
+                <span style="font-size:0.78rem; opacity:0.85;">Subject Area Catalog</span>
+              </div>
+              ${domainsHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      container.innerHTML = html || `<p style="text-align:center; color:#64748b; padding:1.5rem 0;">No matching courses found.</p>`;
     }
 
     document.getElementById("lang-toggle").addEventListener("click", () => {
@@ -517,18 +664,12 @@
       localStorage.setItem("lang", lang);
       applyLang();
     });
-    document.getElementById("course-search").addEventListener("input", renderTable);
-    document.getElementById("year-filter").addEventListener("change", renderTable);
+    document.getElementById("search-input").addEventListener("input", renderCatalog);
+    document.getElementById("area-filter").addEventListener("change", renderCatalog);
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Load PDF if PDF_FILE_ID is configured
-    const apiBase = window.APP_CONFIG?.API_BASE || "";
-    if (PDF_FILE_ID && apiBase) {
-      document.getElementById("pdf-frame").src = `${apiBase}/api/pdf/${encodeURIComponent(PDF_FILE_ID)}#toolbar=0&navpanes=0&scrollbar=0`;
-      document.getElementById("pdf-note").style.display = "none";
-    }
-
     applyLang();
+    renderCatalog();
   </script>
 </body>
 </html>
