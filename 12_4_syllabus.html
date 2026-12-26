@@ -3,893 +3,532 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>កម្មវិធីសិក្សា គ្រូបង្រៀនបឋមសិក្សា (១២+៤) | RTTC Prey Veng</title>
-  <!-- Google Fonts: Kantumruy Pro & Moul for Khmer, Inter for English -->
+  <title>Primary Teacher Education (12+4) — RTTC Prey Veng</title>
+  <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap"
-    rel="stylesheet"
-  />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            rttc: {
-              blue: "#003595",
-              navy: "#0d2346",
-              sky: "#0ea5e9",
-              accent: "#2563eb",
-              bg: "#f4f7fb",
-            },
-          },
-          fontFamily: {
-            sans: ["Kantumruy Pro", "Inter", "sans-serif"],
-            en: ["Inter", "Kantumruy Pro", "sans-serif"],
-            moul: ["Moul", "Kantumruy Pro", "serif"],
-          },
-        },
-      },
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap" rel="stylesheet" />
   <style>
-    html {
-      scroll-behavior: smooth;
+    :root {
+      --primary: #003595;
+      --primary-dark: #002366;
+      --accent: #0284c7;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
     }
+
     body {
-      background-color: #f4f7fb;
-      color: #0f172a;
-      font-family: "Kantumruy Pro", "Inter", sans-serif;
+      font-family: "Kantumruy Pro", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      line-height: 1.65;
     }
-    html[lang="en"] body {
-      font-family: "Inter", "Kantumruy Pro", sans-serif;
-    }
-    .heading-moul {
-      font-family: "Moul", "Kantumruy Pro", serif;
-      line-height: 1.45;
-    }
-    html[lang="en"] .heading-moul {
-      font-family: "Inter", sans-serif;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-    .hero-banner {
-      background:
-        radial-gradient(circle at 88% 18%, rgba(14, 165, 233, 0.28), transparent 42%),
-        radial-gradient(circle at 12% 88%, rgba(37, 99, 235, 0.25), transparent 38%),
-        linear-gradient(135deg, #0d2346 0%, #003595 62%, #1d4ed8 100%);
-    }
-    .filter-tab.active {
-      background-color: #003595;
-      color: #ffffff;
-      box-shadow: 0 6px 14px rgba(0, 53, 149, 0.22);
-    }
-    .card-surface {
+
+    /* Simple Navbar matching about.html */
+    .navbar {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      box-shadow: 0 4px 20px rgba(13, 35, 70, 0.04);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 0.75rem 0;
+      box-shadow: 0 2px 10px rgba(0, 53, 149, 0.05);
     }
-    .fade-in {
-      animation: fadeIn 0.24s ease-out;
+    .navbar .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
     }
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .lang-btn {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .lang-btn:hover { background: #dbeafe; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-outline:hover {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    /* Hero Banner */
+    .syllabus-hero {
+      background: linear-gradient(135deg, #003595 0%, #0284c7 100%);
+      color: #fff;
+      padding: 3rem 1.25rem;
+      text-align: center;
+    }
+    .syllabus-hero .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.85rem;
+    }
+    .syllabus-hero h1 {
+      margin: 0 auto 0.75rem;
+      max-width: 820px;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .syllabus-hero p {
+      margin: 0 auto;
+      max-width: 720px;
+      color: #e0f2fe;
+      font-size: 0.98rem;
+    }
+
+    /* Layout Container */
+    .page-wrap {
+      max-width: 1200px;
+      margin: 2rem auto 3.5rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 1.75rem;
+      align-items: start;
+    }
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      margin-bottom: 1.5rem;
+    }
+    .card-box h2 {
+      margin: 0 0 1rem;
+      color: var(--primary);
+      font-size: 1.25rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+
+    /* Filters & Search */
+    .controls-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .search-input, .year-select {
+      padding: 0.55rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .search-input { flex: 1; min-width: 200px; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    thead {
+      background: linear-gradient(90deg, #003595, #1e40af);
+      color: #fff;
+    }
+    th, td {
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    th { white-space: nowrap; font-weight: 600; border-color: rgba(255,255,255,0.18); }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    tbody tr:hover { background: #eff6ff; }
+    .credit-col { text-align: center; font-weight: 700; color: var(--primary); }
+    .total-bar {
+      margin-top: 0.85rem;
+      text-align: right;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    /* Sidebar */
+    .sidebar-sticky {
+      position: sticky;
+      top: 84px;
+    }
+    .fact-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.92rem;
+    }
+    .fact-item:last-child { border-bottom: none; }
+    .fact-label { color: var(--muted); }
+    .fact-val { font-weight: 700; color: var(--text); text-align: right; }
+
+    .jump-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .jump-links a {
+      text-decoration: none;
+      color: var(--primary);
+      background: #f1f5f9;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .jump-links a:hover { background: #e0f2fe; }
+
+    .pdf-frame {
+      width: 100%;
+      height: 540px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    @media (max-width: 900px) {
+      .page-wrap { grid-template-columns: 1fr; }
+      .sidebar-sticky { position: static; }
+      .brand span { font-size: 0.9rem; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased">
-  <!-- 1. Top Navbar -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
-    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3 shrink-0 group">
-        <div class="w-10 h-10 rounded-xl bg-[#003595] text-white font-extrabold text-sm flex items-center justify-center shadow-md shadow-blue-900/20 group-hover:bg-[#0ea5e9] transition-colors">
-          RTTC
-        </div>
-        <div class="leading-tight">
-          <div class="font-bold text-slate-900 text-sm sm:text-base" data-i18n="brand_name">
-            មជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគ ព្រៃវែង
-          </div>
-          <div class="text-[11px] text-slate-500 hidden sm:block" data-i18n="brand_sub">
-            RTTC Prey Veng
-          </div>
-        </div>
+<body>
+
+  <!-- Clean Navbar matching about.html -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <div class="brand-badge">RTTC</div>
+        <span id="nav-brand">មជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគ ព្រៃវែង</span>
       </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700" aria-label="Main navigation">
-        <a href="index.html" class="hover:text-[#003595] transition-colors" data-i18n="nav_home">ទំព័រដើម</a>
-        <a href="index.html#cat-program" class="text-[#003595]" data-i18n="nav_curriculum">កម្មវិធីសិក្សា</a>
-        <a href="index.html#staff" class="hover:text-[#003595] transition-colors" data-i18n="nav_lecturers">សាស្ត្រាចារ្យ</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <button
-          id="lang-toggle"
-          type="button"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#003595] text-white text-xs sm:text-sm font-semibold hover:bg-[#0d2346] active:scale-[0.98] transition shadow-sm"
-          aria-label="Switch language"
-        >
-          <svg class="w-4 h-4 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M2 12h20" />
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-          </svg>
-          <span id="lang-toggle-label">EN</span>
-        </button>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="lang-btn" type="button">EN</button>
+        <a href="index.html" class="btn-outline" id="back-home-btn">← ត្រឡប់ទៅទំព័រដើម</a>
       </div>
     </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="syllabus-hero">
+    <div class="eyebrow" id="hero-eyebrow">កម្មវិធីបណ្តុះបណ្តាល • ១២+៤</div>
+    <h1 id="hero-title">កម្មវិធីសិក្សាបណ្តុះបណ្តាលគ្រូបឋមសិក្សា (១២+៤)</h1>
+    <p id="hero-desc">
+      បរិញ្ញាបត្រអប់រំកម្រិតបឋមសិក្សា — កម្មវិធីសិក្សារយៈពេល ៤ ឆ្នាំ (១២៦ ក្រេឌីត) រៀបចំឡើងដើម្បីបណ្តុះបណ្តាលគ្រូបង្រៀនប្រកបដោយសមត្ថភាពវិជ្ជាជីវៈ និងគរុកោសល្យទំនើប។
+    </p>
   </header>
 
-  <!-- 2. Breadcrumb & Hero Banner -->
-  <section class="hero-banner text-white">
-    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
-      <!-- Breadcrumb -->
-      <nav class="flex flex-wrap items-center gap-2 text-xs text-sky-200 mb-5" aria-label="Breadcrumb">
-        <a href="index.html" class="hover:text-white transition-colors" data-i18n="bc_home">ទំព័រដើម</a>
-        <span aria-hidden="true">/</span>
-        <a href="index.html#cat-program" class="hover:text-white transition-colors" data-i18n="bc_curr">កម្មវិធីសិក្សា</a>
-        <span aria-hidden="true">/</span>
-        <span class="text-white font-semibold" data-i18n="bc_current">គ្រូបង្រៀនបឋមសិក្សា (១២+៤)</span>
-      </nav>
+  <!-- Main Content -->
+  <main class="page-wrap">
+    <div>
+      <!-- Overview -->
+      <section class="card-box" id="overview">
+        <h2 id="overview-heading">ទិដ្ឋភាពទូទៅនៃកម្មវិធីសិក្សា</h2>
+        <p id="overview-text">
+          កម្មវិធីបណ្តុះបណ្តាលគ្រូបឋមសិក្សា (១២+៤) ផ្តោតលើការអភិវឌ្ឍចំណេះដឹងមូលដ្ឋាន វិធីសាស្ត្របង្រៀន ចិត្តវិទ្យាកុមារ ការប្រើប្រាស់បច្ចេកវិទ្យាព័ត៌មាន (ICT) ក្នុងការអប់រំ និងការចុះកម្មសិក្សាបង្រៀនផ្ទាល់នៅតាមសាលាបឋមសិក្សា។
+        </p>
+      </section>
 
-      <!-- Badge -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur border border-white/25 text-sky-200 text-xs font-bold tracking-wider uppercase mb-4" data-i18n="hero_badge">
-        126 CREDITS | 12+4
-      </div>
+      <!-- Interactive Curriculum Table -->
+      <section class="card-box" id="curriculum-table">
+        <h2 id="table-heading">តារាងមុខវិជ្ជា និងក្រេឌីតតាមឆមាស</h2>
+        <div class="controls-row">
+          <input type="text" id="course-search" class="search-input" placeholder="ស្វែងរកកូដ ឬឈ្មោះមុខវិជ្ជា..." />
+          <select id="year-filter" class="year-select">
+            <option value="all">គ្រប់ឆ្នាំទាំងអស់ (Year 1–4)</option>
+            <option value="1">ឆ្នាំទី ១ (Year 1)</option>
+            <option value="2">ឆ្នាំទី ២ (Year 2)</option>
+            <option value="3">ឆ្នាំទី ៣ (Year 3)</option>
+            <option value="4">ឆ្នាំទី ៤ (Year 4)</option>
+          </select>
+        </div>
 
-      <!-- Title & Subtitle -->
-      <h1 class="heading-moul text-xl sm:text-3xl lg:text-[2.15rem] max-w-4xl mb-4" data-i18n="hero_title">
-        កម្មវិធីសិក្សាសម្រាប់ការបណ្តុះបណ្តាលគ្រូបង្រៀនកម្រិតបឋមសិក្សា (១២+៤)
-      </h1>
-      <p class="text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed mb-7" data-i18n="hero_subtitle">
-        កម្មវិធីបរិញ្ញាបត្រអប់រំរយៈពេល ៤ ឆ្នាំ ដែលរៀបចំឡើងតាមស្តង់ដារក្រសួងអប់រំ យុវជន និងកីឡា ដើម្បីបណ្តុះបណ្តាលគ្រូបង្រៀនបឋមសិក្សាប្រកបដោយសមត្ថភាព ក្រមសីលធម៌ និងនវានុវត្តន៍។
-      </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th id="th-sem">ឆ្នាំ / ឆមាស</th>
+                <th id="th-code">កូដ</th>
+                <th id="th-name">ឈ្មោះមុខវិជ្ជា</th>
+                <th id="th-credit" class="credit-col">ក្រេឌីត</th>
+              </tr>
+            </thead>
+            <tbody id="syllabus-tbody"></tbody>
+          </table>
+        </div>
+        <div class="total-bar" id="total-credits-label">សរុបក្រេឌីតដែលបង្ហាញ៖ 0</div>
+      </section>
 
-      <!-- Meta Pills -->
-      <div class="flex flex-wrap gap-3">
-        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 backdrop-blur border border-white/20 text-xs sm:text-sm font-semibold">
-          <svg class="w-4 h-4 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
-          </svg>
-          <span data-i18n="pill_years">៤ ឆ្នាំ</span>
-        </span>
-        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 backdrop-blur border border-white/20 text-xs sm:text-sm font-semibold">
-          <svg class="w-4 h-4 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
-          </svg>
-          <span data-i18n="pill_sems">៨ ឆមាស</span>
-        </span>
-        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 backdrop-blur border border-white/20 text-xs sm:text-sm font-semibold">
-          <svg class="w-4 h-4 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 10L12 5 2 10l10 5 10-5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" />
-          </svg>
-          <span data-i18n="pill_degree">បរិញ្ញាបត្រអប់រំ (B.Ed.)</span>
-        </span>
-      </div>
+      <!-- Read-Only PDF Preview -->
+      <section class="card-box" id="pdf-section">
+        <h2 id="pdf-heading">ឯកសារកម្មវិធីសិក្សា (PDF Read-Only)</h2>
+        <p id="pdf-note" style="color:var(--muted); font-size:0.9rem; margin-top:0;">
+          បញ្ចូល Google Drive PDF File ID នៅក្នុង <code>const PDF_FILE_ID = "..."</code> ដើម្បីបង្ហាញឯកសារពេញលេញ។
+        </p>
+        <iframe id="pdf-frame" class="pdf-frame" src="about:blank" title="Course Syllabus PDF" allow="autoplay"></iframe>
+      </section>
     </div>
-  </section>
 
-  <!-- 3. Main Two-Column Layout -->
-  <main class="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
-    <div class="flex flex-col lg:flex-row gap-7 items-start">
-      <!-- Left Main Column (70%) -->
-      <div class="w-full lg:w-[70%] space-y-7">
-        <!-- a. Program Overview & Objectives -->
-        <section class="card-surface p-6 sm:p-7">
-          <div class="text-xs font-bold uppercase tracking-widest text-[#0ea5e9] mb-1" data-i18n="ov_eyebrow">
-            ទិដ្ឋភាពទូទៅ
-          </div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-[#003595] mb-3" data-i18n="ov_title">
-            គោលបំណង និងទិដ្ឋភាពទូទៅនៃកម្មវិធីសិក្សា
-          </h2>
-          <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="ov_p1">
-            កម្មវិធីបណ្តុះបណ្តាលគ្រូបង្រៀនកម្រិតបឋមសិក្សា (១២+៤) មានគោលដៅកសាងសមត្ថភាពគរុនិស្សិតឱ្យក្លាយជាគ្រូបង្រៀនដែលមានចំណេះដឹងមុខវិជ្ជារឹងមាំ វិធីសាស្ត្របង្រៀនផ្តោតលើសិស្ស ការប្រើប្រាស់បច្ចេកវិទ្យាឌីជីថល និងក្រមសីលធម៌វិជ្ជាជីវៈខ្ពស់។
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-            <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-              <span class="w-2 h-2 rounded-full bg-[#003595] mt-1.5 shrink-0"></span>
-              <span class="text-slate-700" data-i18n="ov_li1">ចំណេះដឹងទូទៅ និងអក្ខរកម្មឌីជីថលសម្រាប់គ្រូបង្រៀន</span>
-            </div>
-            <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-              <span class="w-2 h-2 rounded-full bg-[#0ea5e9] mt-1.5 shrink-0"></span>
-              <span class="text-slate-700" data-i18n="ov_li2">គរុកោសល្យ ចិត្តវិទ្យាកុមារ និងការគ្រប់គ្រងថ្នាក់រៀន</span>
-            </div>
-            <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-              <span class="w-2 h-2 rounded-full bg-[#2563eb] mt-1.5 shrink-0"></span>
-              <span class="text-slate-700" data-i18n="ov_li3">វិធីសាស្ត្របង្រៀនភាសាខ្មែរ គណិតវិទ្យា វិទ្យាសាស្ត្រ និងសង្គម</span>
-            </div>
-            <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-              <span class="w-2 h-2 rounded-full bg-emerald-600 mt-1.5 shrink-0"></span>
-              <span class="text-slate-700" data-i18n="ov_li4">កម្មសិក្សាបង្រៀនជាក់ស្តែង និងនិក្ខេបបទស្រាវជ្រាវប្រតិបត្តិ</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- b. Interactive Course Structure & Credit Distribution Table -->
-        <section id="curriculum-section" class="card-surface overflow-hidden">
-          <div class="p-6 sm:p-7 border-b border-slate-100">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
-              <div>
-                <div class="text-xs font-bold uppercase tracking-widest text-[#0ea5e9] mb-1" data-i18n="curr_eyebrow">
-                  រចនាសម្ព័ន្ធមុខវិជ្ជា
-                </div>
-                <h2 class="text-lg sm:text-xl font-extrabold text-[#003595]" data-i18n="curr_title">
-                  តារាងមុខវិជ្ជា និងការបែងចែកក្រេឌីតតាមឆមាស
-                </h2>
-              </div>
-              <span id="displayed-total-badge" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-blue-50 text-[#003595] text-xs font-bold border border-blue-100 w-fit">
-                ១២៦ ក្រេឌីត
-              </span>
-            </div>
-
-            <!-- Filter Tabs + Search Input -->
-            <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-              <div id="year-tabs" class="flex flex-wrap gap-1.5" role="tablist">
-                <button type="button" class="filter-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-year="all" data-i18n="tab_all">ទាំងអស់</button>
-                <button type="button" class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-year="1" data-i18n="tab_y1">ឆ្នាំទី១</button>
-                <button type="button" class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-year="2" data-i18n="tab_y2">ឆ្នាំទី២</button>
-                <button type="button" class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-year="3" data-i18n="tab_y3">ឆ្នាំទី៣</button>
-                <button type="button" class="filter-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-year="4" data-i18n="tab_y4">ឆ្នាំទី៤</button>
-              </div>
-
-              <div class="relative w-full md:w-64 shrink-0">
-                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg>
-                <input
-                  id="course-search"
-                  type="search"
-                  placeholder="ស្វែងរកមុខវិជ្ជា ឬកូដ..."
-                  class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#003595]/20 focus:border-[#003595] bg-slate-50 focus:bg-white transition"
-                />
-              </div>
-            </div>
-          </div>
-
-          <!-- c. Semester-by-semester Tables Container -->
-          <div id="semesters-container" class="p-6 sm:p-7 space-y-7"></div>
-        </section>
-
-        <!-- d. Credit Summary Bar Chart / Summary Cards -->
-        <section class="card-surface p-6 sm:p-7">
-          <div class="text-xs font-bold uppercase tracking-widest text-[#0ea5e9] mb-1" data-i18n="sum_eyebrow">
-            សង្ខេបក្រេឌីត
-          </div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-[#003595] mb-5" data-i18n="sum_title">
-            ការបែងចែកក្រេឌីតតាមក្រុមមុខវិជ្ជា (សរុប ១២៦ ក្រេឌីត)
-          </h2>
-          <div id="credit-summary-bars" class="space-y-4"></div>
-        </section>
-
-        <!-- e. Embedded Read-Only Syllabus PDF Viewer -->
-        <section id="pdf-viewer-section" class="card-surface overflow-hidden">
-          <div class="p-6 sm:p-7 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div class="text-xs font-bold uppercase tracking-widest text-[#0ea5e9] mb-1" data-i18n="pdf_eyebrow">
-                ឯកសារផ្លូវការ
-              </div>
-              <h2 class="text-lg sm:text-xl font-extrabold text-[#003595]" data-i18n="pdf_title">
-                ឯកសារកម្មវិធីសិក្សា PDF (Read-Only)
-              </h2>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="pdf_note">
-                ទម្រង់មើលសម្រាប់អានប៉ុណ្ណោះ — បិទមុខងារទាញយក និងបោះពុម្ព។
-              </p>
-            </div>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold w-fit shrink-0">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-              <span data-i18n="pdf_badge">អានប៉ុណ្ណោះ</span>
-            </span>
-          </div>
-
-          <div class="p-5 sm:p-7 bg-slate-100/80">
-            <div class="rounded-xl overflow-hidden border border-slate-300 bg-white shadow-sm">
-              <div class="bg-[#0d2346] text-slate-200 px-4 py-2.5 flex items-center justify-between text-xs">
-                <span class="font-medium truncate">RTTC_PreyVeng_Primary_12plus4_Syllabus_ReadOnly.pdf</span>
-                <span class="text-sky-300 font-semibold shrink-0 ml-2" data-i18n="pdf_toolbar">Read-Only Viewer</span>
-              </div>
-              <div class="relative w-full h-[460px] bg-slate-50 flex flex-col items-center justify-center p-8 text-center">
-                <svg class="w-12 h-12 text-[#003595]/40 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                  <line x1="8" y1="13" x2="16" y2="13" />
-                  <line x1="8" y1="17" x2="13" y2="17" />
-                </svg>
-                <div class="font-bold text-slate-800 text-sm sm:text-base mb-1" data-i18n="pdf_placeholder_title">
-                  កន្លែងបង្ហាញឯកសារ PDF កម្មវិធីសិក្សា
-                </div>
-                <p class="text-xs sm:text-sm text-slate-500 max-w-md" data-i18n="pdf_placeholder_desc">
-                  ភ្ជាប់ Google Drive PDF Proxy URL របស់អ្នកទៅកាន់ iframe src ដើម្បីបង្ហាញឯកសារកម្មវិធីសិក្សាផ្លូវការក្នុងទម្រង់អានប៉ុណ្ណោះ (#toolbar=0&amp;navpanes=0&amp;scrollbar=0)។
-                </p>
-                <!-- Uncomment & set src when connecting your Cloudflare Worker PDF proxy -->
-                <!-- <iframe id="syllabus-pdf-frame" class="hidden w-full h-full border-0" src=""></iframe> -->
-              </div>
-            </div>
-          </div>
-        </section>
+    <!-- Sticky Sidebar -->
+    <aside class="sidebar-sticky">
+      <div class="card-box">
+        <h2 id="facts-heading">ព័ត៌មានសង្ខេប</h2>
+        <div class="fact-item"><span class="fact-label" id="fl-degree">កម្រិត</span><span class="fact-val" id="fv-degree">បរិញ្ញាបត្រអប់រំ (B.Ed)</span></div>
+        <div class="fact-item"><span class="fact-label" id="fl-duration">រយៈពេល</span><span class="fact-val" id="fv-duration">៤ ឆ្នាំ (៨ ឆមាស)</span></div>
+        <div class="fact-item"><span class="fact-label" id="fl-credits">ក្រេឌីតសរុប</span><span class="fact-val">126</span></div>
+        <div class="fact-item"><span class="fact-label" id="fl-campus">ទីតាំង</span><span class="fact-val" id="fv-campus">RTTC ខេត្តព្រៃវែង</span></div>
       </div>
 
-      <!-- Right Sticky Sidebar (30%) -->
-      <aside class="w-full lg:w-[30%] lg:sticky lg:top-20 space-y-5">
-        <!-- a. Program Quick Facts Card -->
-        <div class="card-surface p-6">
-          <h3 class="text-base font-extrabold text-[#003595] pb-3 mb-4 border-b border-slate-100" data-i18n="sb_facts_title">
-            ព័ត៌មានសង្ខេបនៃកម្មវិធី
-          </h3>
-          <dl class="space-y-3 text-sm">
-            <div class="flex items-center justify-between gap-3">
-              <dt class="text-slate-500" data-i18n="sb_f1_l">សញ្ញាបត្រ</dt>
-              <dd class="font-bold text-slate-900 text-right" data-i18n="sb_f1_v">បរិញ្ញាបត្រអប់រំ (បឋម)</dd>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <dt class="text-slate-500" data-i18n="sb_f2_l">រយៈពេល</dt>
-              <dd class="font-bold text-slate-900 text-right" data-i18n="sb_f2_v">៤ ឆ្នាំ / ៨ ឆមាស</dd>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <dt class="text-slate-500" data-i18n="sb_f3_l">ក្រេឌីតសរុប</dt>
-              <dd class="font-bold text-[#003595] text-right" data-i18n="sb_f3_v">១២៦ ក្រេឌីត</dd>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <dt class="text-slate-500" data-i18n="sb_f4_l">ភាសាបង្រៀន</dt>
-              <dd class="font-bold text-slate-900 text-right" data-i18n="sb_f4_v">ភាសាខ្មែរ</dd>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <dt class="text-slate-500" data-i18n="sb_f5_l">ទីតាំងសិក្សា</dt>
-              <dd class="font-bold text-slate-900 text-right" data-i18n="sb_f5_v">RTTC ព្រៃវែង</dd>
-            </div>
-          </dl>
-
-          <!-- b. Action Buttons -->
-          <div class="mt-6 space-y-2.5">
-            <a
-              href="#pdf-viewer-section"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#003595] text-white text-sm font-semibold hover:bg-[#0d2346] transition shadow-sm"
-            >
-              <svg class="w-4 h-4 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" />
-              </svg>
-              <span data-i18n="sb_btn_pdf">មើលឯកសារ PDF លម្អិត (Read-Only)</span>
-            </a>
-            <a
-              href="index.html#cat-program"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 transition"
-              data-i18n="sb_btn_back"
-            >
-              ← ត្រឡប់ទៅកម្មវិធីសិក្សា
-            </a>
-          </div>
+      <div class="card-box">
+        <h2 id="jump-heading">ទៅកាន់ផ្នែក</h2>
+        <div class="jump-links">
+          <a href="#overview" id="jl-overview">ទិដ្ឋភាពទូទៅ</a>
+          <a href="#curriculum-table" id="jl-table">តារាងមុខវិជ្ជា</a>
+          <a href="#pdf-section" id="jl-pdf">ឯកសារ PDF</a>
         </div>
-
-        <!-- c. Quick Jump Links -->
-        <div class="card-surface p-6">
-          <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider mb-3" data-i18n="sb_jump_title">
-            តំណភ្ជាប់រហ័ស
-          </h3>
-          <ul class="space-y-1.5 text-sm font-semibold">
-            <li><button type="button" data-jump="1" class="jump-link w-full text-left px-3 py-2 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-[#003595] transition" data-i18n="sb_j_y1">→ ឆ្នាំទី១ (ឆមាសទី១ &amp; ២)</button></li>
-            <li><button type="button" data-jump="2" class="jump-link w-full text-left px-3 py-2 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-[#003595] transition" data-i18n="sb_j_y2">→ ឆ្នាំទី២ (ឆមាសទី៣ &amp; ៤)</button></li>
-            <li><button type="button" data-jump="3" class="jump-link w-full text-left px-3 py-2 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-[#003595] transition" data-i18n="sb_j_y3">→ ឆ្នាំទី៣ (ឆមាសទី៥ &amp; ៦)</button></li>
-            <li><button type="button" data-jump="4" class="jump-link w-full text-left px-3 py-2 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-[#003595] transition" data-i18n="sb_j_y4">→ ឆ្នាំទី៤ (ឆមាសទី៧ &amp; ៨)</button></li>
-            <li><a href="#pdf-viewer-section" class="block px-3 py-2 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-[#003595] transition" data-i18n="sb_j_pdf">→ ឯកសារ PDF (Read-Only)</a></li>
-          </ul>
-        </div>
-
-        <!-- d. Contact Box -->
-        <div class="card-surface p-6 bg-gradient-to-br from-[#0d2346] to-[#003595] text-white border-0">
-          <h3 class="text-sm font-bold text-sky-300 uppercase tracking-wider mb-2" data-i18n="sb_contact_title">
-            ទំនាក់ទំនងការិយាល័យសិក្សា
-          </h3>
-          <p class="text-xs text-slate-200 leading-relaxed mb-3" data-i18n="sb_contact_desc">
-            សម្រាប់ព័ត៌មានបន្ថែមអំពីកម្មវិធីសិក្សា ឬការចុះឈ្មោះចូលរៀន សូមទាក់ទងមកកាន់អ៊ីមែលខាងក្រោម៖
-          </p>
-          <a href="mailto:prey.veng.rttc@moeys.gov.kh" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white bg-white/15 hover:bg-white/25 border border-white/20 rounded-xl px-3.5 py-2.5 w-full transition break-all">
-            <svg class="w-4 h-4 text-sky-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-              <polyline points="22,6 12,13 2,6" />
-            </svg>
-            prey.veng.rttc@moeys.gov.kh
-          </a>
-        </div>
-      </aside>
-    </div>
+      </div>
+    </aside>
   </main>
 
-  <!-- 4. Footer -->
-  <footer class="bg-[#0d2346] text-slate-300 mt-auto">
-    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-[#003595] text-white font-extrabold text-[11px] flex items-center justify-center">
-          RTTC
-        </div>
-        <span class="font-semibold text-white" data-i18n="footer_org">មជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគ ព្រៃវែង</span>
-      </div>
-      <div class="text-slate-400 text-center sm:text-right">
-        © <span id="year"></span> RTTC Prey Veng. <span data-i18n="footer_rights">រក្សាសិទ្ធិគ្រប់យ៉ាង។</span>
-      </div>
-    </div>
+  <footer>
+    © <span id="year"></span> RTTC Prey Veng — Regional Teacher Training Center
   </footer>
 
+  <script src="js/config.js"></script>
   <script>
-    // Full Bilingual Dictionary (Default: Khmer 'km')
-    const I18N = {
-      km: {
-        brand_name: "មជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគ ព្រៃវែង",
-        brand_sub: "RTTC Prey Veng",
-        nav_home: "ទំព័រដើម",
-        nav_curriculum: "កម្មវិធីសិក្សា",
-        nav_lecturers: "សាស្ត្រាចារ្យ",
-        toggle_label: "EN",
-        bc_home: "ទំព័រដើម",
-        bc_curr: "កម្មវិធីសិក្សា",
-        bc_current: "គ្រូបង្រៀនបឋមសិក្សា (១២+៤)",
-        hero_badge: "១២៦ ក្រេឌីត | ១២+៤",
-        hero_title: "កម្មវិធីសិក្សាសម្រាប់ការបណ្តុះបណ្តាលគ្រូបង្រៀនកម្រិតបឋមសិក្សា (១២+៤)",
-        hero_subtitle:
-          "កម្មវិធីបរិញ្ញាបត្រអប់រំរយៈពេល ៤ ឆ្នាំ ដែលរៀបចំឡើងតាមស្តង់ដារក្រសួងអប់រំ យុវជន និងកីឡា ដើម្បីបណ្តុះបណ្តាលគ្រូបង្រៀនបឋមសិក្សាប្រកបដោយសមត្ថភាព ក្រមសីលធម៌ និងនវានុវត្តន៍។",
-        pill_years: "៤ ឆ្នាំ",
-        pill_sems: "៨ ឆមាស",
-        pill_degree: "បរិញ្ញាបត្រអប់រំ (B.Ed.)",
-        ov_eyebrow: "ទិដ្ឋភាពទូទៅ",
-        ov_title: "គោលបំណង និងទិដ្ឋភាពទូទៅនៃកម្មវិធីសិក្សា",
-        ov_p1:
-          "កម្មវិធីបណ្តុះបណ្តាលគ្រូបង្រៀនកម្រិតបឋមសិក្សា (១២+៤) មានគោលដៅកសាងសមត្ថភាពគរុនិស្សិតឱ្យក្លាយជាគ្រូបង្រៀនដែលមានចំណេះដឹងមុខវិជ្ជារឹងមាំ វិធីសាស្ត្របង្រៀនផ្តោតលើសិស្ស ការប្រើប្រាស់បច្ចេកវិទ្យាឌីជីថល និងក្រមសីលធម៌វិជ្ជាជីវៈខ្ពស់។",
-        ov_li1: "ចំណេះដឹងទូទៅ និងអក្ខរកម្មឌីជីថលសម្រាប់គ្រូបង្រៀន",
-        ov_li2: "គរុកោសល្យ ចិត្តវិទ្យាកុមារ និងការគ្រប់គ្រងថ្នាក់រៀន",
-        ov_li3: "វិធីសាស្ត្របង្រៀនភាសាខ្មែរ គណិតវិទ្យា វិទ្យាសាស្ត្រ និងសង្គម",
-        ov_li4: "កម្មសិក្សាបង្រៀនជាក់ស្តែង និងនិក្ខេបបទស្រាវជ្រាវប្រតិបត្តិ",
-        curr_eyebrow: "រចនាសម្ព័ន្ធមុខវិជ្ជា",
-        curr_title: "តារាងមុខវិជ្ជា និងការបែងចែកក្រេឌីតតាមឆមាស",
-        tab_all: "ទាំងអស់",
-        tab_y1: "ឆ្នាំទី១",
-        tab_y2: "ឆ្នាំទី២",
-        tab_y3: "ឆ្នាំទី៣",
-        tab_y4: "ឆ្នាំទី៤",
-        search_ph: "ស្វែងរកមុខវិជ្ជា ឬកូដ...",
-        th_no: "ល.រ",
-        th_code: "កូដមុខវិជ្ជា",
-        th_title: "មុខវិជ្ជា",
-        th_credits: "ក្រេឌីត",
-        th_cat: "ប្រភេទ",
-        sem_total: "ក្រេឌីតសរុបឆមាស",
-        credits_unit: "ក្រេឌីត",
-        no_results: "រកមិនឃើញមុខវិជ្ជាដែលអ្នកកំពុងស្វែងរកទេ។",
-        cat_general: "ចំណេះដឹងទូទៅ",
-        cat_pedagogy: "គរុកោសល្យ",
-        cat_subject: "មុខវិជ្ជាឯកទេស",
-        cat_practicum: "កម្មសិក្សា",
-        sum_eyebrow: "សង្ខេបក្រេឌីត",
-        sum_title: "ការបែងចែកក្រេឌីតតាមក្រុមមុខវិជ្ជា (សរុប ១២៦ ក្រេឌីត)",
-        sum_general: "ចំណេះដឹងទូទៅ (General Studies)",
-        sum_pedagogy: "អប់រំ និងគរុកោសល្យ (Education & Pedagogy)",
-        sum_subject: "មុខវិជ្ជាបង្រៀនស្នូល (Core Teaching Subjects)",
-        sum_practicum: "កម្មសិក្សា និងនិក្ខេបបទ (Practicum & Thesis)",
-        pdf_eyebrow: "ឯកសារផ្លូវការ",
-        pdf_title: "ឯកសារកម្មវិធីសិក្សា PDF (Read-Only)",
-        pdf_note: "ទម្រង់មើលសម្រាប់អានប៉ុណ្ណោះ — បិទមុខងារទាញយក និងបោះពុម្ព។",
-        pdf_badge: "អានប៉ុណ្ណោះ",
-        pdf_toolbar: "Read-Only Viewer",
-        pdf_placeholder_title: "កន្លែងបង្ហាញឯកសារ PDF កម្មវិធីសិក្សា",
-        pdf_placeholder_desc:
-          "ភ្ជាប់ Google Drive PDF Proxy URL របស់អ្នកទៅកាន់ iframe src ដើម្បីបង្ហាញឯកសារកម្មវិធីសិក្សាផ្លូវការក្នុងទម្រង់អានប៉ុណ្ណោះ។",
-        sb_facts_title: "ព័ត៌មានសង្ខេបនៃកម្មវិធី",
-        sb_f1_l: "សញ្ញាបត្រ",
-        sb_f1_v: "បរិញ្ញាបត្រអប់រំ (បឋម)",
-        sb_f2_l: "រយៈពេល",
-        sb_f2_v: "៤ ឆ្នាំ / ៨ ឆមាស",
-        sb_f3_l: "ក្រេឌីតសរុប",
-        sb_f3_v: "១២៦ ក្រេឌីត",
-        sb_f4_l: "ភាសាបង្រៀន",
-        sb_f4_v: "ភាសាខ្មែរ",
-        sb_f5_l: "ទីតាំងសិក្សា",
-        sb_f5_v: "RTTC ព្រៃវែង",
-        sb_btn_pdf: "មើលឯកសារ PDF លម្អិត (Read-Only)",
-        sb_btn_back: "← ត្រឡប់ទៅកម្មវិធីសិក្សា",
-        sb_jump_title: "តំណភ្ជាប់រហ័ស",
-        sb_j_y1: "→ ឆ្នាំទី១ (ឆមាសទី១ & ២)",
-        sb_j_y2: "→ ឆ្នាំទី២ (ឆមាសទី៣ & ៤)",
-        sb_j_y3: "→ ឆ្នាំទី៣ (ឆមាសទី៥ & ៦)",
-        sb_j_y4: "→ ឆ្នាំទី៤ (ឆមាសទី៧ & ៨)",
-        sb_j_pdf: "→ ឯកសារ PDF (Read-Only)",
-        sb_contact_title: "ទំនាក់ទំនងការិយាល័យសិក្សា",
-        sb_contact_desc:
-          "សម្រាប់ព័ត៌មានបន្ថែមអំពីកម្មវិធីសិក្សា ឬការចុះឈ្មោះចូលរៀន សូមទាក់ទងមកកាន់អ៊ីមែលខាងក្រោម៖",
-        footer_org: "មជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគ ព្រៃវែង",
-        footer_rights: "រក្សាសិទ្ធិគ្រប់យ៉ាង។",
-      },
-      en: {
-        brand_name: "RTTC Prey Veng",
-        brand_sub: "Regional Teacher Training Center",
-        nav_home: "Home",
-        nav_curriculum: "Curriculum",
-        nav_lecturers: "Lecturers",
-        toggle_label: "ខ្មែរ",
-        bc_home: "Home",
-        bc_curr: "Curriculum",
-        bc_current: "Primary Teacher Education (12+4)",
-        hero_badge: "126 CREDITS | 12+4",
-        hero_title: "Course Syllabus for Primary Teacher Education (12+4)",
-        hero_subtitle:
-          "A four-year Bachelor of Education program aligned with Ministry of Education, Youth and Sport standards to prepare competent, ethical, and innovative primary school teachers.",
-        pill_years: "4 Years",
-        pill_sems: "8 Semesters",
-        pill_degree: "Bachelor of Education (B.Ed.)",
-        ov_eyebrow: "OVERVIEW",
-        ov_title: "Program Overview & Objectives",
-        ov_p1:
-          "The Primary Teacher Education (12+4) program develops student teachers' mastery of subject content, child-centered pedagogy, digital teaching tools, and professional ethics required for Cambodia's primary schools.",
-        ov_li1: "General studies & digital literacy for educators",
-        ov_li2: "Pedagogy, child psychology & classroom management",
-        ov_li3: "Teaching methods for Khmer, Math, Science & Social Studies",
-        ov_li4: "Supervised teaching practicum & action research thesis",
-        curr_eyebrow: "COURSE STRUCTURE",
-        curr_title: "Semester & Credit Distribution Table",
-        tab_all: "All Years",
-        tab_y1: "Year 1",
-        tab_y2: "Year 2",
-        tab_y3: "Year 3",
-        tab_y4: "Year 4",
-        search_ph: "Search course or code...",
-        th_no: "No",
-        th_code: "Code",
-        th_title: "Course Title",
-        th_credits: "Credits",
-        th_cat: "Category",
-        sem_total: "Total Semester Credits",
-        credits_unit: "Credits",
-        no_results: "No matching courses found.",
-        cat_general: "General",
-        cat_pedagogy: "Pedagogy",
-        cat_subject: "Subject Specialization",
-        cat_practicum: "Practicum",
-        sum_eyebrow: "CREDIT SUMMARY",
-        sum_title: "Credit Distribution by Category (Total: 126 Credits)",
-        sum_general: "General Studies",
-        sum_pedagogy: "Education & Pedagogy",
-        sum_subject: "Core Teaching Subjects",
-        sum_practicum: "Teaching Practicum & Thesis",
-        pdf_eyebrow: "OFFICIAL DOCUMENT",
-        pdf_title: "Syllabus Document PDF (Read-Only)",
-        pdf_note: "Read-only preview — downloading and printing are disabled.",
-        pdf_badge: "Read-Only",
-        pdf_toolbar: "Read-Only Viewer",
-        pdf_placeholder_title: "Embedded Syllabus PDF Preview Area",
-        pdf_placeholder_desc:
-          "Connect your Google Drive PDF Proxy URL to the iframe src to display the official syllabus in read-only mode.",
-        sb_facts_title: "Program Quick Facts",
-        sb_f1_l: "Degree",
-        sb_f1_v: "B.Ed. Primary",
-        sb_f2_l: "Duration",
-        sb_f2_v: "4 Years / 8 Semesters",
-        sb_f3_l: "Total Credits",
-        sb_f3_v: "126 Credits",
-        sb_f4_l: "Language",
-        sb_f4_v: "Khmer",
-        sb_f5_l: "Campus",
-        sb_f5_v: "RTTC Prey Veng",
-        sb_btn_pdf: "View Full Syllabus PDF (Read-Only)",
-        sb_btn_back: "← Back to Curriculum",
-        sb_jump_title: "Quick Jump Links",
-        sb_j_y1: "→ Year 1 (Semesters 1 & 2)",
-        sb_j_y2: "→ Year 2 (Semesters 3 & 4)",
-        sb_j_y3: "→ Year 3 (Semesters 5 & 6)",
-        sb_j_y4: "→ Year 4 (Semesters 7 & 8)",
-        sb_j_pdf: "→ PDF Viewer (Read-Only)",
-        sb_contact_title: "Academic Office Contact",
-        sb_contact_desc:
-          "For inquiries about the syllabus, curriculum, or admissions, please email:",
-        footer_org: "Regional Teacher Training Center — Prey Veng",
-        footer_rights: "All rights reserved.",
-      },
-    };
+    // Optional: Put your Google Drive PDF File ID here to show it in the embedded viewer
+    const PDF_FILE_ID = "";
 
-    // Category badge styles
-    const CAT_STYLES = {
-      general: "bg-slate-100 text-slate-700 border-slate-200",
-      pedagogy: "bg-sky-50 text-sky-700 border-sky-200",
-      subject: "bg-blue-50 text-[#003595] border-blue-200",
-      practicum: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    };
-
-    // 8-Semester Realistic Cambodian 12+4 Primary Teacher Education Courses (Exact Total: 126 Credits)
-    const CURRICULUM = [
-      {
-        year: 1,
-        semester: 1,
-        km: "ឆ្នាំទី១ — ឆមាសទី១",
-        en: "Year 1 — Semester 1",
-        courses: [
-          { code: "GEN101", km: "មូលដ្ឋានគ្រឹះនៃការអប់រំ", en: "Foundations of Education", credits: 3, cat: "pedagogy" },
-          { code: "KHM101", km: "ភាសាខ្មែរ និងសំណេរ ១", en: "Khmer Language & Composition I", credits: 3, cat: "general" },
-          { code: "MTH101", km: "គណិតវិទ្យាមូលដ្ឋានសម្រាប់គ្រូបឋម", en: "Basic Mathematics for Primary Teachers", credits: 4, cat: "subject" },
-          { code: "ICT101", km: "អក្ខរកម្មឌីជីថល និងកម្មវិធីការិយាល័យ", en: "Digital Literacy & Office Tools", credits: 3, cat: "general" },
-          { code: "ENG101", km: "ភាសាអង់គ្លេសសម្រាប់គ្រូបង្រៀន ១", en: "English for Educators I", credits: 3, cat: "general" },
-        ],
-      },
-      {
-        year: 1,
-        semester: 2,
-        km: "ឆ្នាំទី១ — ឆមាសទី២",
-        en: "Year 1 — Semester 2",
-        courses: [
-          { code: "PSY102", km: "ចិត្តវិទ្យា និងការអភិវឌ្ឍកុមារ", en: "Child Development & Psychology", credits: 3, cat: "pedagogy" },
-          { code: "SCI102", km: "វិទ្យាសាស្ត្របឋមសិក្សារួមបញ្ចូល ១", en: "Integrated Primary Science I", credits: 4, cat: "subject" },
-          { code: "SOC102", km: "សិក្សាសង្គម និងអប់រំពលរដ្ឋ", en: "Social Studies & Civic Education", credits: 3, cat: "general" },
-          { code: "PED102", km: "មូលដ្ឋានគ្រឹះនៃការគ្រប់គ្រងថ្នាក់រៀន", en: "Classroom Management Fundamentals", credits: 3, cat: "pedagogy" },
-          { code: "ART102", km: "សិល្បៈ តន្ត្រី និងអប់រំកាយ", en: "Art, Music & Physical Education", credits: 3, cat: "general" },
-        ],
-      },
-      {
-        year: 2,
-        semester: 3,
-        km: "ឆ្នាំទី២ — ឆមាសទី៣",
-        en: "Year 2 — Semester 3",
-        courses: [
-          { code: "KHM201", km: "វិធីសាស្ត្របង្រៀនភាសាខ្មែរ ១", en: "Khmer Teaching Methodology I", credits: 4, cat: "subject" },
-          { code: "MTH201", km: "វិធីសាស្ត្របង្រៀនគណិតវិទ្យា ១", en: "Mathematics Teaching Methodology I", credits: 4, cat: "subject" },
-          { code: "CUR201", km: "ការអភិវឌ្ឍ និងរៀបចំកម្មវិធីសិក្សា", en: "Curriculum Development & Planning", credits: 3, cat: "pedagogy" },
-          { code: "ICT201", km: "បច្ចេកវិទ្យាអប់រំ និងការរៀនតាមអ៊ីនធឺណិត", en: "Educational Technology & E-Learning", credits: 3, cat: "general" },
-          { code: "ENG201", km: "ភាសាអង់គ្លេសសម្រាប់គ្រូបង្រៀន ២", en: "English for Educators II", credits: 2, cat: "general" },
-        ],
-      },
-      {
-        year: 2,
-        semester: 4,
-        km: "ឆ្នាំទី២ — ឆមាសទី៤",
-        en: "Year 2 — Semester 4",
-        courses: [
-          { code: "SCI202", km: "វិធីសាស្ត្របង្រៀនវិទ្យាសាស្ត្រ", en: "Science Teaching Methodology", credits: 4, cat: "subject" },
-          { code: "SOC202", km: "វិធីសាស្ត្របង្រៀនសិក្សាសង្គម", en: "Social Studies Teaching Methodology", credits: 3, cat: "subject" },
-          { code: "ASM202", km: "ការវាយតម្លៃលទ្ធផលសិក្សា", en: "Learning Assessment & Evaluation", credits: 3, cat: "pedagogy" },
-          { code: "INC202", km: "ការអប់រំបរិយាបន្ន និងការអប់រំពិសេស", en: "Inclusive & Special Education", credits: 3, cat: "pedagogy" },
-          { code: "PRC202", km: "កម្មសិក្សាសង្កេតថ្នាក់រៀន ១", en: "School Observation Practicum I", credits: 3, cat: "practicum" },
-        ],
-      },
-      {
-        year: 3,
-        semester: 5,
-        km: "ឆ្នាំទី៣ — ឆមាសទី៥",
-        en: "Year 3 — Semester 5",
-        courses: [
-          { code: "KHM301", km: "វិធីសាស្ត្របង្រៀនភាសាខ្មែរ ២", en: "Khmer Teaching Methodology II", credits: 4, cat: "subject" },
-          { code: "MTH301", km: "វិធីសាស្ត្របង្រៀនគណិតវិទ្យា ២", en: "Mathematics Teaching Methodology II", credits: 4, cat: "subject" },
-          { code: "RES301", km: "វិធីសាស្ត្រស្រាវជ្រាវអប់រំ", en: "Educational Research Methods", credits: 3, cat: "pedagogy" },
-          { code: "ETH301", km: "ក្រមសីលធម៌ និងស្តង់ដារវិជ្ជាជីវៈគ្រូបង្រៀន", en: "Teacher Ethics & Professional Standards", credits: 2, cat: "pedagogy" },
-          { code: "PRC301", km: "ការបង្រៀនសាកល្បង និងការជួយគ្នាទៅវិញទៅមក", en: "Micro-Teaching & Peer Coaching", credits: 3, cat: "practicum" },
-        ],
-      },
-      {
-        year: 3,
-        semester: 6,
-        km: "ឆ្នាំទី៣ — ឆមាសទី៦",
-        en: "Year 3 — Semester 6",
-        courses: [
-          { code: "LED302", km: "ភាពជាអ្នកដឹកនាំសាលារៀន និងសហគមន៍", en: "School Leadership & Community Engagement", credits: 3, cat: "pedagogy" },
-          { code: "MTH302", km: "ការដោះស្រាយបញ្ហា និងល្បែងគណិតវិទ្យា", en: "Problem Solving & Numeracy Labs", credits: 3, cat: "subject" },
-          { code: "LIT302", km: "អន្តរាគមន៍ការអានកម្រិតថ្នាក់ដំបូង", en: "Early Grade Reading Intervention", credits: 4, cat: "subject" },
-          { code: "ENV302", km: "ការអប់រំបរិស្ថាន និងសុខភាព", en: "Environmental & Health Education", credits: 2, cat: "general" },
-          { code: "PRC302", km: "កម្មសិក្សាបង្រៀនក្រោមការណែនាំ ២", en: "Guided Teaching Practicum II", credits: 4, cat: "practicum" },
-        ],
-      },
-      {
-        year: 4,
-        semester: 7,
-        km: "ឆ្នាំទី៤ — ឆមាសទី៧",
-        en: "Year 4 — Semester 7",
-        courses: [
-          { code: "SEM401", km: "សិក្ខាសាលាស្រាវជ្រាវប្រតិបត្តិ", en: "Action Research Seminar", credits: 3, cat: "practicum" },
-          { code: "DGT401", km: "ការរចនាសម្ភារៈឌីជីថលសម្រាប់បឋមសិក្សា", en: "Digital Material Design for Primary Schools", credits: 3, cat: "subject" },
-          { code: "GUI401", km: "ការប្រឹក្សា និងតម្រង់ទិសសិស្ស", en: "Student Counseling & Guidance", credits: 3, cat: "pedagogy" },
-          { code: "ELC401", km: "មុខវិជ្ជាជ្រើសរើស៖ ពហុភាសា ឬ STEM", en: "Elective: Multilingual / STEM Education", credits: 3, cat: "subject" },
-          { code: "PRC401", km: "កម្មសិក្សាបង្រៀនមុនចូលបម្រើការងារ ៣", en: "Pre-Service Teaching Practicum III", credits: 3, cat: "practicum" },
-        ],
-      },
-      {
-        year: 4,
-        semester: 8,
-        km: "ឆ្នាំទី៤ — ឆមាសទី៨",
-        en: "Year 4 — Semester 8",
-        courses: [
-          { code: "PRC402", km: "កម្មសិក្សាបង្រៀនពេញម៉ោង", en: "Full-Time Teaching Internship", credits: 9, cat: "practicum" },
-          { code: "RES402", km: "និក្ខេបបទស្រាវជ្រាវប្រតិបត្តិ និងការការពារ", en: "Action Research Thesis & Defense", credits: 6, cat: "practicum" },
-        ],
-      },
+    const courses = [
+      { year: 1, sem_km: "ឆ្នាំទី១ - ឆមាស១", sem_en: "Year 1 - Sem 1", code: "EDU101", km: "មូលដ្ឋានគ្រឹះនៃការអប់រំ", en: "Foundations of Education", credits: 3 },
+      { year: 1, sem_km: "ឆ្នាំទី១ - ឆមាស១", sem_en: "Year 1 - Sem 1", code: "ICT102", km: "អក្ខរកម្មឌីជីថលសម្រាប់គ្រូបង្រៀន", en: "Digital Literacy for Teachers", credits: 3 },
+      { year: 1, sem_km: "ឆ្នាំទី១ - ឆមាស១", sem_en: "Year 1 - Sem 1", code: "KHM103", km: "ភាសាខ្មែរ និងវិធីសាស្ត្របង្រៀន", en: "Khmer Language & Pedagogy", credits: 3 },
+      { year: 1, sem_km: "ឆ្នាំទី១ - ឆមាស២", sem_en: "Year 1 - Sem 2", code: "PSY104", km: "ចិត្តវិទ្យាកុមារ និងការអភិវឌ្ឍ", en: "Child Development & Psychology", credits: 3 },
+      { year: 1, sem_km: "ឆ្នាំទី១ - ឆមាស២", sem_en: "Year 1 - Sem 2", code: "MAT105", km: "គណិតវិទ្យាបឋមសិក្សា", en: "Primary Mathematics", credits: 3 },
+      { year: 2, sem_km: "ឆ្នាំទី២ - ឆមាស១", sem_en: "Year 2 - Sem 1", code: "PED201", km: "វិធីសាស្ត្របង្រៀនទូទៅ", en: "General Teaching Methodology", credits: 3 },
+      { year: 2, sem_km: "ឆ្នាំទី២ - ឆមាស២", sem_en: "Year 2 - Sem 2", code: "SCI202", km: "វិទ្យាសាស្ត្រ និងការសិក្សាសង្គម", en: "Science & Social Studies", credits: 3 },
+      { year: 3, sem_km: "ឆ្នាំទី៣ - ឆមាស១", sem_en: "Year 3 - Sem 1", code: "ASS301", km: "ការវាយតម្លៃការសិក្សា", en: "Educational Assessment", credits: 3 },
+      { year: 3, sem_km: "ឆ្នាំទី៣ - ឆមាស២", sem_en: "Year 3 - Sem 2", code: "RES302", km: "វិធីសាស្ត្រស្រាវជ្រាវអប់រំ", en: "Educational Research Methods", credits: 3 },
+      { year: 4, sem_km: "ឆ្នាំទី៤ - ឆមាស១", sem_en: "Year 4 - Sem 1", code: "PRC401", km: "កម្មសិក្សាបង្រៀន (Practicum I)", en: "Teaching Practicum I", credits: 6 },
+      { year: 4, sem_km: "ឆ្នាំទី៤ - ឆមាស២", sem_en: "Year 4 - Sem 2", code: "PRC402", km: "កម្មសិក្សាបង្រៀន និងសារណាបញ្ចប់", en: "Teaching Practicum II & Thesis", credits: 6 }
     ];
 
-    // Default language is Khmer ('km'), synced to localStorage.getItem('lang')
-    let currentLang = localStorage.getItem("lang") || "km";
-    let selectedYear = "all";
-    let searchQuery = "";
+    let lang = localStorage.getItem("lang") || "km";
 
-    function applyTranslations() {
-      const dict = I18N[currentLang] || I18N.km;
-      document.documentElement.lang = currentLang;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
+    const i18n = {
+      km: {
+        brand: "មជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគ ព្រៃវែង",
+        back: "← ត្រឡប់ទៅទំព័រដើម",
+        toggle: "EN",
+        eyebrow: "កម្មវិធីបណ្តុះបណ្តាល • ១២+៤",
+        heroTitle: "កម្មវិធីសិក្សាបណ្តុះបណ្តាលគ្រូបឋមសិក្សា (១២+៤)",
+        heroDesc: "បរិញ្ញាបត្រអប់រំកម្រិតបឋមសិក្សា — កម្មវិធីសិក្សារយៈពេល ៤ ឆ្នាំ (១២៦ ក្រេឌីត) រៀបចំឡើងដើម្បីបណ្តុះបណ្តាលគ្រូបង្រៀនប្រកបដោយសមត្ថភាពវិជ្ជាជីវៈ និងគរុកោសល្យទំនើប។",
+        overviewH: "ទិដ្ឋភាពទូទៅនៃកម្មវិធីសិក្សា",
+        overviewT: "កម្មវិធីបណ្តុះបណ្តាលគ្រូបឋមសិក្សា (១២+៤) ផ្តោតលើការអភិវឌ្ឍចំណេះដឹងមូលដ្ឋាន វិធីសាស្ត្របង្រៀន ចិត្តវិទ្យាកុមារ ការប្រើប្រាស់បច្ចេកវិទ្យាព័ត៌មាន (ICT) ក្នុងការអប់រំ និងការចុះកម្មសិក្សាបង្រៀនផ្ទាល់នៅតាមសាលាបឋមសិក្សា។",
+        tableH: "តារាងមុខវិជ្ជា និងក្រេឌីតតាមឆមាស",
+        searchPh: "ស្វែងរកកូដ ឬឈ្មោះមុខវិជ្ជា...",
+        thSem: "ឆ្នាំ / ឆមាស",
+        thCode: "កូដ",
+        thName: "ឈ្មោះមុខវិជ្ជា",
+        thCredit: "ក្រេឌីត",
+        totalPrefix: "សរុបក្រេឌីតដែលបង្ហាញ៖ ",
+        pdfH: "ឯកសារកម្មវិធីសិក្សា (PDF Read-Only)",
+        factsH: "ព័ត៌មានសង្ខេប",
+        flDegree: "កម្រិត",
+        fvDegree: "បរិញ្ញាបត្រអប់រំ (B.Ed)",
+        flDuration: "រយៈពេល",
+        fvDuration: "៤ ឆ្នាំ (៨ ឆមាស)",
+        flCredits: "ក្រេឌីតសរុប",
+        flCampus: "ទីតាំង",
+        fvCampus: "RTTC ខេត្តព្រៃវែង",
+        jumpH: "ទៅកាន់ផ្នែក",
+        jlOverview: "ទិដ្ឋភាពទូទៅ",
+        jlTable: "តារាងមុខវិជ្ជា",
+        jlPdf: "ឯកសារ PDF",
+        empty: "រកមិនឃើញមុខវិជ្ជាទេ។"
+      },
+      en: {
+        brand: "RTTC Prey Veng",
+        back: "← Back to Home",
+        toggle: "ខ្មែរ",
+        eyebrow: "DEGREE PROGRAM • 12+4",
+        heroTitle: "Primary Teacher Education Program (12+4)",
+        heroDesc: "Bachelor of Education in Primary Education — A 4-year credit-based program (126 credits) preparing competent, modern primary school educators.",
+        overviewH: "Program Overview",
+        overviewT: "The Primary Teacher Education (12+4) curriculum equips student teachers with foundational subject knowledge, child psychology, modern pedagogy, educational ICT, and supervised classroom teaching practicum.",
+        tableH: "Course & Credit Table by Semester",
+        searchPh: "Search by course code or title...",
+        thSem: "Year / Semester",
+        thCode: "Code",
+        thName: "Course Title",
+        thCredit: "Credits",
+        totalPrefix: "Displayed Credits Total: ",
+        pdfH: "Course Syllabus Document (PDF Read-Only)",
+        factsH: "Quick Facts",
+        flDegree: "Degree",
+        fvDegree: "Bachelor of Education (B.Ed)",
+        flDuration: "Duration",
+        fvDuration: "4 Years (8 Semesters)",
+        flCredits: "Total Credits",
+        flCampus: "Campus",
+        fvCampus: "RTTC Prey Veng",
+        jumpH: "Quick Jump",
+        jlOverview: "Overview",
+        jlTable: "Curriculum Table",
+        jlPdf: "PDF Document",
+        empty: "No matching courses found."
+      }
+    };
+
+    function renderTable() {
+      const q = (document.getElementById("course-search").value || "").toLowerCase().trim();
+      const yr = document.getElementById("year-filter").value;
+      const isKm = lang === "km";
+
+      const filtered = courses.filter((c) => {
+        const matchYear = yr === "all" || String(c.year) === yr;
+        const text = `${c.code} ${c.km} ${c.en} ${c.sem_km} ${c.sem_en}`.toLowerCase();
+        return matchYear && (!q || text.includes(q));
       });
-      document.getElementById("lang-toggle-label").textContent = dict.toggle_label;
-      document.getElementById("course-search").placeholder = dict.search_ph;
-      renderSemesters();
-      renderSummaryBars();
-    }
 
-    function renderSemesters() {
-      const dict = I18N[currentLang] || I18N.km;
-      const container = document.getElementById("semesters-container");
-      const q = searchQuery.trim().toLowerCase();
-
-      const filteredSems = CURRICULUM
-        .filter((s) => selectedYear === "all" || String(s.year) === String(selectedYear))
-        .map((s) => ({
-          ...s,
-          courses: s.courses.filter((c) => {
-            if (!q) return true;
-            return (
-              c.code.toLowerCase().includes(q) ||
-              c.km.toLowerCase().includes(q) ||
-              c.en.toLowerCase().includes(q)
-            );
-          }),
-        }))
-        .filter((s) => s.courses.length > 0);
-
-      if (!filteredSems.length) {
-        container.innerHTML = `
-          <div class="text-center py-10 text-sm text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-200">
-            ${dict.no_results}
-          </div>
-        `;
-        document.getElementById("displayed-total-badge").textContent = `0 ${dict.credits_unit}`;
-        return;
+      const tbody = document.getElementById("syllabus-tbody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b; padding:1.25rem;">${i18n[lang].empty}</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map((c) => `
+          <tr>
+            <td>${isKm ? c.sem_km : c.sem_en}</td>
+            <td><strong>${c.code}</strong></td>
+            <td>${isKm ? c.km : c.en}</td>
+            <td class="credit-col">${c.credits}</td>
+          </tr>
+        `).join("");
       }
 
-      let grandTotal = 0;
-
-      container.innerHTML = filteredSems
-        .map((sem) => {
-          const semTotal = sem.courses.reduce((sum, c) => sum + c.credits, 0);
-          grandTotal += semTotal;
-          const semTitle = currentLang === "km" ? sem.km : sem.en;
-
-          return `
-            <div class="fade-in border border-slate-200 rounded-xl overflow-hidden">
-              <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex items-center justify-between gap-3">
-                <h3 class="font-bold text-[#003595] text-sm sm:text-base">${semTitle}</h3>
-                <span class="px-3 py-1 rounded-full bg-blue-100 text-[#003595] text-xs font-bold">
-                  ${semTotal} ${dict.credits_unit}
-                </span>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-sm">
-                  <thead>
-                    <tr class="bg-white border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
-                      <th class="py-3 px-4 font-semibold w-12 text-center">${dict.th_no}</th>
-                      <th class="py-3 px-4 font-semibold w-28">${dict.th_code}</th>
-                      <th class="py-3 px-4 font-semibold">${dict.th_title}</th>
-                      <th class="py-3 px-4 font-semibold text-center w-24">${dict.th_credits}</th>
-                      <th class="py-3 px-4 font-semibold text-center w-44">${dict.th_cat}</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-slate-100">
-                    ${sem.courses
-                      .map((c, idx) => {
-                        const catLabel = dict[`cat_${c.cat}`] || c.cat;
-                        const catCls = CAT_STYLES[c.cat] || CAT_STYLES.general;
-                        return `
-                          <tr class="hover:bg-blue-50/40 transition-colors">
-                            <td class="py-3 px-4 text-center text-slate-400 font-medium">${idx + 1}</td>
-                            <td class="py-3 px-4 font-mono text-xs font-bold text-[#003595] whitespace-nowrap">${c.code}</td>
-                            <td class="py-3 px-4 font-medium text-slate-800">${currentLang === "km" ? c.km : c.en}</td>
-                            <td class="py-3 px-4 text-center font-bold text-slate-900">${c.credits}</td>
-                            <td class="py-3 px-4 text-center">
-                              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap ${catCls}">
-                                ${catLabel}
-                              </span>
-                            </td>
-                          </tr>
-                        `;
-                      })
-                      .join("")}
-                  </tbody>
-                  <tfoot>
-                    <tr class="bg-slate-50 border-t border-slate-200 font-bold text-slate-800">
-                      <td colspan="3" class="py-3 px-4 text-right text-xs sm:text-sm">${dict.sem_total}</td>
-                      <td class="py-3 px-4 text-center text-[#003595]">${semTotal}</td>
-                      <td class="py-3 px-4"></td>
-                    </tr>
-                  </tfoot>
-                </table>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-
-      document.getElementById("displayed-total-badge").textContent = `${grandTotal} ${dict.credits_unit}`;
+      const sum = filtered.reduce((acc, c) => acc + c.credits, 0);
+      document.getElementById("total-credits-label").textContent = i18n[lang].totalPrefix + sum;
     }
 
-    function renderSummaryBars() {
-      const dict = I18N[currentLang] || I18N.km;
-      const totals = { general: 0, pedagogy: 0, subject: 0, practicum: 0 };
-      let totalAll = 0;
+    function applyLang() {
+      const t = i18n[lang] || i18n.km;
+      document.documentElement.lang = lang;
 
-      CURRICULUM.forEach((s) =>
-        s.courses.forEach((c) => {
-          totals[c.cat] = (totals[c.cat] || 0) + c.credits;
-          totalAll += c.credits;
-        })
-      );
+      const map = {
+        "nav-brand": t.brand,
+        "back-home-btn": t.back,
+        "lang-toggle": t.toggle,
+        "hero-eyebrow": t.eyebrow,
+        "hero-title": t.heroTitle,
+        "hero-desc": t.heroDesc,
+        "overview-heading": t.overviewH,
+        "overview-text": t.overviewT,
+        "table-heading": t.tableH,
+        "th-sem": t.thSem,
+        "th-code": t.thCode,
+        "th-name": t.thName,
+        "th-credit": t.thCredit,
+        "pdf-heading": t.pdfH,
+        "facts-heading": t.factsH,
+        "fl-degree": t.flDegree,
+        "fv-degree": t.fvDegree,
+        "fl-duration": t.flDuration,
+        "fv-duration": t.fvDuration,
+        "fl-credits": t.flCredits,
+        "fl-campus": t.flCampus,
+        "fv-campus": t.fvCampus,
+        "jump-heading": t.jumpH,
+        "jl-overview": t.jlOverview,
+        "jl-table": t.jlTable,
+        "jl-pdf": t.jlPdf
+      };
 
-      const items = [
-        { key: "general", label: dict.sum_general, val: totals.general, color: "bg-slate-500" },
-        { key: "pedagogy", label: dict.sum_pedagogy, val: totals.pedagogy, color: "bg-[#0ea5e9]" },
-        { key: "subject", label: dict.sum_subject, val: totals.subject, color: "bg-[#003595]" },
-        { key: "practicum", label: dict.sum_practicum, val: totals.practicum, color: "bg-emerald-600" },
-      ];
-
-      document.getElementById("credit-summary-bars").innerHTML = items
-        .map((item) => {
-          const pct = Math.round((item.val / totalAll) * 100);
-          return `
-            <div>
-              <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
-                <span class="font-semibold text-slate-700">${item.label}</span>
-                <span class="font-bold text-slate-900">${item.val} ${dict.credits_unit} (${pct}%)</span>
-              </div>
-              <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
-                <div class="${item.color} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    function setActiveYear(year) {
-      selectedYear = String(year);
-      document.querySelectorAll("#year-tabs .filter-tab").forEach((b) => {
-        b.classList.toggle("active", b.dataset.year === selectedYear);
+      Object.entries(map).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
       });
-      renderSemesters();
+      document.getElementById("course-search").placeholder = t.searchPh;
+      renderTable();
     }
 
-    // Event Listeners
     document.getElementById("lang-toggle").addEventListener("click", () => {
-      currentLang = currentLang === "km" ? "en" : "km";
-      localStorage.setItem("lang", currentLang);
-      applyTranslations();
+      lang = lang === "km" ? "en" : "km";
+      localStorage.setItem("lang", lang);
+      applyLang();
     });
-
-    document.querySelectorAll("#year-tabs .filter-tab").forEach((btn) => {
-      btn.addEventListener("click", () => setActiveYear(btn.dataset.year));
-    });
-
-    document.getElementById("course-search").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderSemesters();
-    });
-
-    document.querySelectorAll(".jump-link").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setActiveYear(btn.dataset.jump);
-        document.getElementById("curriculum-section").scrollIntoView({ behavior: "smooth" });
-      });
-    });
-
-    // Init
+    document.getElementById("course-search").addEventListener("input", renderTable);
+    document.getElementById("year-filter").addEventListener("change", renderTable);
     document.getElementById("year").textContent = new Date().getFullYear();
-    applyTranslations();
+
+    // Load PDF if PDF_FILE_ID is configured
+    const apiBase = window.APP_CONFIG?.API_BASE || "";
+    if (PDF_FILE_ID && apiBase) {
+      document.getElementById("pdf-frame").src = `${apiBase}/api/pdf/${encodeURIComponent(PDF_FILE_ID)}#toolbar=0&navpanes=0&scrollbar=0`;
+      document.getElementById("pdf-note").style.display = "none";
+    }
+
+    applyLang();
   </script>
 </body>
 </html>
