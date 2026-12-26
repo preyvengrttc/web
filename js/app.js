@@ -856,6 +856,106 @@ document.getElementById("pdf-modal-close")?.addEventListener("click", () => {
   if (frame) frame.src = "about:blank";
 });
 
+// function renderDynamicCategories() {
+//   const container = document.getElementById("dynamic-categories");
+//   if (!container) return;
+
+//   const cats = (allCategories.length ? allCategories : defaultCategories).filter((c) => c.slug !== "faculty");
+//   const emptyText = currentLang === "km" ? "មិនទាន់មានអត្ថបទនៅឡើយទេ។" : "No posts published yet.";
+
+//   container.innerHTML = cats
+//     .map((cat) => {
+//       const title = currentLang === "km" ? cat.name_km || cat.name_en : cat.name_en;
+//       const mode = cat.display_mode || "grid";
+//       const posts = allPosts.filter((p) => p.category === cat.slug);
+
+//       if (mode === "carousel") {
+//         return `
+//         <section id="cat-${cat.slug}" class="surface-box">
+//           <div class="section-header-row">
+//             <div><div class="eyebrow">RESOURCES</div><h2 class="gradient-heading" style="margin-bottom:0;">${title}</h2></div>
+//             <div class="carousel-controls">
+//               <button class="carousel-btn" data-prev="${cat.slug}">‹</button>
+//               <button class="carousel-btn" data-next="${cat.slug}">›</button>
+//             </div>
+//           </div>
+//           <div class="carousel-viewport" id="vp-${cat.slug}"><div class="carousel-track" id="track-${cat.slug}"></div></div>
+//           <div class="carousel-dots" id="dots-${cat.slug}"></div>
+//         </section>
+//       `;
+//       }
+
+//       if (mode === "list") {
+//         return `
+//         <section id="cat-${cat.slug}" class="surface-box">
+//           <div class="section-header-row"><div><div class="eyebrow">${cat.slug.toUpperCase()}</div><h2 class="gradient-heading" style="margin-bottom:0;">${title}</h2></div></div>
+//           <div class="list-view">
+//             ${
+//               posts.length
+//                 ? posts
+//                     .map(
+//                       (p) => `
+//               <a href="post.html?id=${encodeURIComponent(p.id)}" class="list-card ${p.gdrive_image_id ? "" : "no-img"}">
+//                 ${p.gdrive_image_id ? `<img src="${API_BASE}/api/image/${encodeURIComponent(p.gdrive_image_id)}" alt="" loading="lazy" />` : ""}
+//                 <div class="card-body">
+//                   ${p.badge_text ? `<span class="badge-pill">${p.badge_text}</span>` : ""}
+//                   <div class="card-meta">${p.event_date || (p.created_at || "").slice(0, 10)}</div>
+//                   <h3>${currentLang === "km" ? p.title_km || p.title_en : p.title_en}</h3>
+//                   <p>${currentLang === "km" ? p.content_km || "" : p.content_en || ""}</p>
+//                 </div>
+//               </a>
+//             `
+//                     )
+//                     .join("")
+//                 : `<p style="color:var(--muted);">${emptyText}</p>`
+//             }
+//           </div>
+//         </section>
+//       `;
+//       }
+
+//       return `
+//       <section id="cat-${cat.slug}" class="surface-box">
+//         <div class="section-header-row"><div><div class="eyebrow">${cat.slug.toUpperCase()}</div><h2 class="gradient-heading" style="margin-bottom:0;">${title}</h2></div></div>
+//         <div class="grid">
+//           ${
+//             posts.length
+//               ? posts
+//                   .map(
+//                     (p) => `
+//             <a href="post.html?id=${encodeURIComponent(p.id)}" class="card">
+//               ${p.gdrive_image_id ? `<img src="${API_BASE}/api/image/${encodeURIComponent(p.gdrive_image_id)}" alt="" loading="lazy" />` : ""}
+//               <div class="card-body">
+//                 ${p.badge_text ? `<span class="badge-pill">${p.badge_text}</span>` : ""}
+//                 <div class="card-meta">${p.event_date || (p.created_at || "").slice(0, 10)}</div>
+//                 <h3>${currentLang === "km" ? p.title_km || p.title_en : p.title_en}</h3>
+//                 <p>${currentLang === "km" ? p.content_km || "" : p.content_en || ""}</p>
+//               </div>
+//             </a>
+//           `
+//                   )
+//                   .join("")
+//               : `<p style="color:var(--muted);">${emptyText}</p>`
+//           }
+//         </div>
+//       </section>
+//     `;
+//     })
+//     .join("");
+
+//   cats.filter((c) => c.display_mode === "carousel").forEach((cat) => initCarousel(cat.slug));
+// }
+
+//Old code work with post no embeded
+
+function getPostUrl(p) {
+  const title = `${p.title_en || ""} ${p.title_km || ""}`;
+  if (/primary.*12\+4|បឋម.*១២\+៤/i.test(title)) {
+    return "12_4_syllabus.html";
+  }
+  return `post.html?id=${encodeURIComponent(p.id)}`;
+}
+
 function renderDynamicCategories() {
   const container = document.getElementById("dynamic-categories");
   if (!container) return;
@@ -895,7 +995,7 @@ function renderDynamicCategories() {
                 ? posts
                     .map(
                       (p) => `
-              <a href="post.html?id=${encodeURIComponent(p.id)}" class="list-card ${p.gdrive_image_id ? "" : "no-img"}">
+              <a href="${getPostUrl(p)}" class="list-card ${p.gdrive_image_id ? "" : "no-img"}">
                 ${p.gdrive_image_id ? `<img src="${API_BASE}/api/image/${encodeURIComponent(p.gdrive_image_id)}" alt="" loading="lazy" />` : ""}
                 <div class="card-body">
                   ${p.badge_text ? `<span class="badge-pill">${p.badge_text}</span>` : ""}
@@ -923,7 +1023,7 @@ function renderDynamicCategories() {
               ? posts
                   .map(
                     (p) => `
-            <a href="post.html?id=${encodeURIComponent(p.id)}" class="card">
+            <a href="${getPostUrl(p)}" class="card">
               ${p.gdrive_image_id ? `<img src="${API_BASE}/api/image/${encodeURIComponent(p.gdrive_image_id)}" alt="" loading="lazy" />` : ""}
               <div class="card-body">
                 ${p.badge_text ? `<span class="badge-pill">${p.badge_text}</span>` : ""}
