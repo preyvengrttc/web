@@ -827,26 +827,58 @@
       document.getElementById("sg-cancel-btn").style.display = "inline-block";
     }
 
-    async function loadStaffGroups() {
+    // async function loadStaffGroups() {
+    //   const res = await fetch(`${API_BASE}/api/staff-groups`);
+    //   if (!res.ok) return;
+    //   const groups = await res.json();
+    //   if (!Array.isArray(groups)) return;
+    //   cachedStaffGroups = groups;
+    //   document.getElementById("staff-group-list").innerHTML = groups.map((g) => `
+    //     <div class="cat-chip">
+    //       <div>
+    //         <strong>${g.name_en}</strong> / ${g.name_km}
+    //         <span class="badge-pill">${g.slug}</span>
+    //       </div>
+    //       <div style="display:flex; gap:0.4rem;">
+    //         <button class="btn-primary" style="padding:0.35rem 0.75rem; font-size:0.82rem;" onclick="editStaffGroup('${g.id}')">Edit</button>
+    //         <button class="btn-danger" style="padding:0.35rem 0.75rem; font-size:0.82rem;" onclick="deleteStaffGroup('${g.id}')">Delete</button>
+    //       </div>
+    //     </div>
+    //   `).join("");
+    // }
+async function loadStaffGroups() {
       const res = await fetch(`${API_BASE}/api/staff-groups`);
       if (!res.ok) return;
       const groups = await res.json();
       if (!Array.isArray(groups)) return;
       cachedStaffGroups = groups;
-      document.getElementById("staff-group-list").innerHTML = groups.map((g) => `
-        <div class="cat-chip">
-          <div>
-            <strong>${g.name_en}</strong> / ${g.name_km}
-            <span class="badge-pill">${g.slug}</span>
-          </div>
-          <div style="display:flex; gap:0.4rem;">
-            <button class="btn-primary" style="padding:0.35rem 0.75rem; font-size:0.82rem;" onclick="editStaffGroup('${g.id}')">Edit</button>
-            <button class="btn-danger" style="padding:0.35rem 0.75rem; font-size:0.82rem;" onclick="deleteStaffGroup('${g.id}')">Delete</button>
-          </div>
-        </div>
-      `).join("");
-    }
 
+      const listEl = document.getElementById("staff-group-list");
+      if (listEl) {
+        listEl.innerHTML = groups.map((g) => `
+          <div class="cat-chip">
+            <div>
+              <strong>${g.name_en}</strong> / ${g.name_km}
+              <span class="badge-pill">${g.slug}</span>
+            </div>
+            <div style="display:flex; gap:0.4rem;">
+              <button class="btn-primary" style="padding:0.35rem 0.75rem; font-size:0.82rem;" onclick="editStaffGroup('${g.id}')">Edit</button>
+              <button class="btn-danger" style="padding:0.35rem 0.75rem; font-size:0.82rem;" onclick="deleteStaffGroup('${g.id}')">Delete</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // Sync the "Staff Sub-Category" dropdown in Publish Post form
+      const subSelect = document.getElementById("sub_category");
+      if (subSelect) {
+        const currentVal = subSelect.value;
+        subSelect.innerHTML =
+          `<option value="">None</option>` +
+          groups.map((g) => `<option value="${g.slug}">${g.name_en} (${g.slug})</option>`).join("");
+        subSelect.value = currentVal;
+      }
+    }
     document.getElementById("staff-group-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const token = tokenInput.value.trim();
