@@ -950,9 +950,24 @@ document.getElementById("pdf-modal-close")?.addEventListener("click", () => {
 
 function getPostUrl(p) {
   const title = `${p.title_en || ""} ${p.title_km || ""}`;
+
+  // 1. Primary Teacher Education (12+4)
   if (/primary.*12\+4|បឋម.*១២\+៤/i.test(title)) {
     return "12_4_syllabus.html";
   }
+  // 2. Lower Secondary Teacher Education (12+4)
+  if (/(lower\s*secondary|secondary).*12\+4|មធ្យម.*១២\+៤/i.test(title)) {
+    return "lower_secondary_12_4_syllabus.html";
+  }
+  // 3. Lower Secondary Teacher Education (BA+1)
+  if (/(lower\s*secondary|secondary).*(ba\+1|bachelor\+1)|មធ្យម.*(បរិញ្ញាបត្រ\+១|ba\+1)/i.test(title)) {
+    return "lower_secondary_ba1_syllabus.html";
+  }
+  // 4. Primary Teacher Education (BA+1)
+  if (/primary.*(ba\+1|bachelor\+1)|បឋម.*(បរិញ្ញាបត្រ\+១|ba\+1)/i.test(title)) {
+    return "primary_ba1_syllabus.html";
+  }
+
   return `post.html?id=${encodeURIComponent(p.id)}`;
 }
 
