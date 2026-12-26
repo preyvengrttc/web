@@ -300,7 +300,15 @@
           <div id="staff-group-list" style="margin-top:1.25rem; display:grid; gap:0.65rem;"></div>
         </div>
       </div>
-
+<!-- Above editor_km -->
+    <button type="button" id="insert-table-km" class="btn-primary" style="padding:0.35rem 0.75rem; font-size:0.82rem; margin-bottom:0.45rem;">
+      + បញ្ចូលតារាង (Insert Table)
+    </button>
+    
+    <!-- Above editor_en -->
+    <button type="button" id="insert-table-en" class="btn-primary" style="padding:0.35rem 0.75rem; font-size:0.82rem; margin-bottom:0.45rem;">
+      + Insert Table
+    </button>
       <!-- TAB 5: System Settings -->
       <section class="panel admin-tab-panel" id="panel-settings">
         <h2 class="gradient-heading">System Settings (Logo, Cover, KPI Stats, Footer & Map)</h2>
@@ -413,6 +421,54 @@
     const quillKm = new Quill('#editor_km', { theme: 'snow', modules: { toolbar: toolbarOptions }, placeholder: 'សរសេរអត្ថបទនៅទីនេះ...' });
     const quillEn = new Quill('#editor_en', { theme: 'snow', modules: { toolbar: toolbarOptions }, placeholder: 'Write article content here...' });
 
+const defaultTableKm = `
+  <table>
+    <thead>
+      <tr>
+        <th>ឆមាស</th>
+        <th>កូដមុខវិជ្ជា</th>
+        <th>ឈ្មោះមុខវិជ្ជា</th>
+        <th>ក្រេឌីត</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>ឆ្នាំទី១ - ឆមាស១</td><td>EDU101</td><td>មូលដ្ឋានគ្រឹះនៃការអប់រំ</td><td>3</td></tr>
+      <tr><td>ឆ្នាំទី១ - ឆមាស១</td><td>ICT102</td><td>អក្ខរកម្មឌីជីថលសម្រាប់គ្រូ</td><td>3</td></tr>
+      <tr><td>ឆ្នាំទី១ - ឆមាស២</td><td>PED103</td><td>ចិត្តវិទ្យាកុមារ និងការអភិវឌ្ឍ</td><td>3</td></tr>
+    </tbody>
+  </table>
+`;
+
+const defaultTableEn = `
+  <table>
+    <thead>
+      <tr>
+        <th>Semester</th>
+        <th>Course Code</th>
+        <th>Course Title</th>
+        <th>Credits</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Year 1 - Sem 1</td><td>EDU101</td><td>Foundations of Education</td><td>3</td></tr>
+      <tr><td>Year 1 - Sem 1</td><td>ICT102</td><td>Digital Literacy for Teachers</td><td>3</td></tr>
+      <tr><td>Year 1 - Sem 2</td><td>PED103</td><td>Child Development & Psychology</td><td>3</td></tr>
+    </tbody>
+  </table>
+`;
+
+document.getElementById("insert-table-km")?.addEventListener("click", () => {
+  const range = quillKm.getSelection(true);
+  quillKm.clipboard.dangerouslyPasteHTML(range.index, defaultTableKm);
+});
+
+document.getElementById("insert-table-en")?.addEventListener("click", () => {
+  const range = quillEn.getSelection(true);
+  quillEn.clipboard.dangerouslyPasteHTML(range.index, defaultTableEn);
+});
+    
+
+    
     const tokenInput = document.getElementById("admin-token");
     tokenInput.value = sessionStorage.getItem("admin_token") || "";
     tokenInput.addEventListener("input", () => sessionStorage.setItem("admin_token", tokenInput.value.trim()));
